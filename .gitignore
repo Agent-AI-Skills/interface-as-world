@@ -1,0 +1,5 @@
+#本地工作文件
+polish/
+design-demos/
+*.log
+__pycache__/
