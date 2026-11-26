@@ -58,10 +58,10 @@ AI 生成 UI 的通病：**主屏永远是「导航栏 + 卡片列表 + 底部�
 
 ```bash
 # 方式一：clone 到本地 skill 目录
-git clone https://github.com/agent-skills/interface-as-world.git ~/.agents/skills/interface-as-world
+git clone https://github.com/Agent-AI-Skills/interface-as-world.git ~/.agents/skills/interface-as-world
 
 # 方式二：npx skills 生态
-npx skills add <org>/interface-as-world
+npx skills add Agent-AI-Skills/interface-as-world/interface-as-world
 ```
 
 Claude Code 用户如需快链（与 OpenClaw 共存）：
