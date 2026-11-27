@@ -78,9 +78,7 @@ App 界面总结的，搬到网页同样成立。
 
 ## 来源
 
-方法论来自两处：[alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）3.5 版的框架，和花叔公开的 90 个入围 App 拆解。机制用自己的话重写，表达层没有搬运。
-
-和原版的关系：这个 skill 管做什么样的设计，huashu-design 的样张库和导出链管怎么造出来，可以同时装。不同之处：不要求 playwright（原版 33 个脚本，这里 2 个纯标准库），补了 Windows 无头浏览器的几个实测坑，多了外观账本和反模式清单。
+八范式与打磨环的思路，参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）对两届 App Store Awards 90 个入围作品的公开拆解；机制在本项目的工程实战中独立重写与验证。它管怎么造（样张库、导出链），这个 skill 管怎么想，两者可以同时装。
 
 ## 适合 / 不适合
 
