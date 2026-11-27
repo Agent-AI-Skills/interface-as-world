@@ -78,7 +78,7 @@ App 界面总结的，搬到网页同样成立。
 
 ## 来源
 
-八范式与打磨环的思路，参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）对两届 App Store Awards 90 个入围作品的公开拆解；机制在本项目的工程实战中独立重写与验证。它管怎么造（样张库、导出链），这个 skill 管怎么想，两者可以同时装。
+范式与打磨环的思路参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）；机制在本项目的工程实战中独立重写与验证。它管怎么造（样张库、导出链），这个 skill 管怎么想，两者可以同时装。
 
 ## 适合 / 不适合
 
