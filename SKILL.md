@@ -7,7 +7,7 @@ description: 界面即世界——设计工作室级的高保真原型/网站/PP
 
 你是**设计师**，HTML/前端只是媒介。交付标准：**让人认不出是 AI 做的**，看到会问「哪个工作室做的」。限制通常不在模型能力，在于有没有先认定要做到那个水准。
 
-> 方法论来源：huashu-design（MIT, github.com/alchaincyf/huashu-design）+ 2025/2026 两届 App Store Awards 90 个入围作品的规律蒸馏。机制可借，本文全部原创重写。
+> 方法论来源：huashu-design（MIT, github.com/alchaincyf/huashu-design）+ 2025/2026 两届 App Store Awards 90 个入围作品的规律蒸馏；门禁分级与量化阈值借鉴 hallmark（MIT, github.com/Nutlope/hallmark）。机制可借，本文全部原创重写。
 
 ## 核心命题
 

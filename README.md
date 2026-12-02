@@ -79,13 +79,13 @@ App 界面总结的，搬到网页同样成立。
 
 ## 来源
 
-范式与打磨环的思路参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）；机制在本项目的工程实战中独立重写与验证。它管怎么造（样张库、导出链），这个 skill 管怎么想，两者可以同时装。
+范式与打磨环的思路参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）；三级门禁与量化阈值借鉴 [hallmark](https://github.com/Nutlope/hallmark)（MIT）。机制在本项目的工程实战中独立重写与验证。huashu-design 管怎么造（样张库、导出链），hallmark 管怎么查（渲染门禁），这个 skill 管怎么想，三者可以同时装。
 
 ## 适合 / 不适合
 
 适合：App 原型、落地页、Dashboard、PPT、信息图、小红书图文、App Store 宣传图。
 
-不适合：生产级 Web App 和要后端的系统。那是工程问题，这个 skill 管不了。
+不适合：替你搭组件架构、接后端、写业务逻辑。设计方法用到生产级界面上照常成立，但工程实现是另一门手艺。
 
 ## License
 
