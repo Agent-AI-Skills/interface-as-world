@@ -34,10 +34,11 @@ zhiying（视频知识库）V1.4.0 真实发布版本，同一道「任务台」
 3. 借一层不借一身 参考拆三层：问题(不可借) / 机制(可借) / 表达(必须从自己题材重新长)
 4. 该是图放真图   禁 emoji/手绘SVG/灰块顶替；生图来源按环境降级链
 5. 打磨环         逐屏截图 → 写下最伤三处 → 改 → 再看，初稿 1 轮、正式版 2+ 轮
-6. 反模式自检     紫蓝渐变AI感 / 占主屏聊天框 / 每卡片彩色图标 / 五tab平均用力 → 命中即返工
+6. 门禁自检       地板(不可豁免) / 反射(可豁免须留痕) / 收尾(不阻塞) 三级判定，
+                  CSS 首行写决策戳；量化阈值见 references/gates.md
 ```
 
-详细手册：[三方向门](references/directions.md) · [八范式](references/paradigms.md) · [打磨环](references/polish-loop.md) · [反 AI 味红线](references/redlines.md)。
+详细手册：[三方向门](references/directions.md) · [八范式](references/paradigms.md) · [打磨环](references/polish-loop.md) · [门禁与量化阈值](references/gates.md) · [反 AI 味红线](references/redlines.md)。
 
 ## 安装
 
