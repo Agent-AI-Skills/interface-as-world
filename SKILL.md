@@ -22,6 +22,7 @@ description: 界面即世界——设计工作室级的高保真原型/网站/PP
 | 一切新设计的方向选择 | `references/directions.md`（三方向门，100% 触发） |
 | App / 小程序原型构思 | `references/paradigms.md`（八范式） |
 | 打磨与自查 | `references/polish-loop.md` |
+| 门禁与量化阈值（地板/反射/收尾、决策戳、开工六问） | `references/gates.md` |
 | 反 AI 味红线 | `references/redlines.md` |
 
 ## 窄桥（所有任务共用，照字面做）
