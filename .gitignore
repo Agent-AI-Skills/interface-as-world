@@ -3,3 +3,4 @@ polish/
 design-demos/
 *.log
 __pycache__/
+.idea/
