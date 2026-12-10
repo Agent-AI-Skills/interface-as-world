@@ -1,70 +1,70 @@
-# App 界面八范式
+# App UI paradigms
 
-> 来源：2025/2026 两届 App Store Awards 入围 90 个作品的拆解规律（huashu-design 社区成果，机制已用我们自己的话重写）。这是参考不是配额：题材自己长出了形态，就用它自己的。
+> Source: patterns distilled from 90 nominees across the 2025/2026 App Store Awards (the huashu-design community teardown, rewritten in our own words). A reference, not a quota: if the subject grows its own form, use that.
 
-**先问一个问题**：这个 App 管的那件事，在现实里长什么样？出色 App 的主屏几乎从不是「导航栏＋卡片列表＋底部五 tab」。界面从那个形状长出来，控件是后来才加的。
+**First question**: what does the thing this app manages look like in the real world? Outstanding apps' home screens are almost never "navbar + card list + five tabs". The interface grows from that shape; controls come later.
 
-## 八条范式
+## The eight paradigms
 
-### 01 界面即世界
-整个屏幕是一个场景或实物，功能是场景里的东西，不是浮在上面的控件。屏幕就是相机背面，取景窗嵌在机身里；界面是一间小屋，计时器是屋里的物件。
-- 先问：主屏能不能是一个地方或一件东西？用户要做的事对应哪个物件？
-- 别用在：信息量大要扫读比较的场景（流水、邮件）——世界里放不下二十行数据。
-- 搬到网页：首屏不是「介绍产品的版面」，是产品正在工作的那个场景。
+### 01 Interface as world
+The whole screen is a scene or an object; features are things inside the scene, not controls floating above it. The screen is the back of a camera with the viewfinder set into the body; the interface is a small room and the timer is a piece of furniture.
+- Ask: could the home screen be a place or an object? Which object does the user's task map to?
+- Do not use for: information-dense scan-and-compare scenes (transaction logs, mail) — a world cannot hold twenty rows of data.
+- On the web: the first screen is not "a page introducing the product"; it is the scene of the product working.
 
-### 02 签名物件
-全 App 有一个自己造的控件或图形，截图一看就认得，其余地方可以很朴素。进度条是一颗实心胶囊接一排细刻度；手动对焦是取景窗外一圈齿轮环。
-- 先问：用户每天碰得最多的那一下是什么？把它做到 120%。
-- 别用在：复制到每一屏。它只出现在它管的那件事上。
-- 搬到网页：全站一个签名交互，胜过每个区块都加一点动效。
+### 02 Signature object
+One self-invented control or graphic the whole app owns, recognizable from a screenshot alone; everything else can be plain. A progress bar that is one solid pill over tick marks; a focus ring like a gear around the viewfinder.
+- Ask: what is the interaction the user touches most every day? Make it 120%.
+- Do not use for: copying it onto every screen. It only appears on the thing it governs.
+- On the web: one signature interaction beats a little motion on every block.
 
-### 03 时间有形状
-一天、一周、一段旅程不是列表，是有长短起伏的图形。任务是竖直时间线上时长即长度的胶囊；航班是一条带光点的弧线；月历每格是一颗月相。
-- 先问：这份数据在现实里是什么形状？让形状自己说话，数字退到旁边。
-- 别用在：要精确核对数字的地方（对账、报销）。形状给感觉，表格给准确。
-- 搬到网页：定价、流程、路线图、对比，先想形状再想表格。
+### 03 Time has shape
+A day, a week, a journey is a graphic with length and rhythm, not a list. Tasks are pills on a vertical timeline, length equal to duration; a flight is an arc with light points; a moon calendar is one phase per cell.
+- Ask: what shape is this data in the real world? Let the shape speak; numbers step back.
+- Do not use for: places where users verify exact numbers (accounting, expenses). Shape for feel; tables for accuracy.
+- On the web: pricing, flows, roadmaps and comparisons get a shape before a table.
 
-### 04 一套语义色
-颜色全 App 只回答一个问题，同一颜色到哪都是同一个意思。进到哪一项整屏底色跟着变，颜色等于「你在哪一块」；字幕按性质贴不同颜色的标签。
-- 先问：用户最需要一眼分清的是什么？颜色只干这一件事，其余全部中性。
-- 别用在：为每个分类配颜色却没有哪个判断依赖它。
-- 搬到网页：彩色有且只有一个用途（状态/类别/「该点这里」），装饰色不算数。
+### 04 One semantic color
+Colors answer one question; the same color means the same thing everywhere. Enter a section and the whole background changes, color equal to "where you are"; captions tagged by nature in different colors.
+- Ask: what must the user tell apart at a glance? Color does only that one job; everything else stays neutral.
+- Do not use for: assigning a color per category when no judgment depends on it.
+- On the web: color has exactly one use (status / category / "click here"); decorative color does not count.
 
-### 05 内容当主角
-界面自己几乎没有颜色和形状，全部让给内容。米白底一个搜索框一面图片墙，按颜色搜索时整页连背景一起变；一幅画铺满，界面只有左下一枚胶囊。
-- 先问：拿掉所有界面元素只剩内容，这一屏还成立吗？成立就从那里往回加，加到够用为止。
-- 别用在：内容不好看的产品（表单、设置）——那时界面得自己有性格。
-- 搬到网页：作品集、媒体、详情页的底色和点缀从内容取，不套品牌色。
+### 05 Content as protagonist
+The interface itself holds almost no color or shape; everything is given to the content. Off-white, one search box, one wall of images — search by color and the page turns that color; one artwork fills the screen and the interface is one pill in the corner.
+- Ask: remove every UI element and leave the content — does the screen still work? If yes, add back from there, only up to "enough".
+- Do not use for: products whose content is not good-looking (forms, settings) — then the interface needs its own character.
+- On the web: portfolios, media and product pages take background and accents from the content, not a brand palette.
 
-### 06 AI 落在物上
-智能的结果直接出现在用户本来就要看的那个东西上，不另开对话框。拍一张照片，标题描述分类自动填进表单；说一句话，吐出能直接放进时间线的任务卡。
-- 先问：智能的结果该长在哪个已有的东西上？拿不准的结果怎么一眼看出、一下改掉？
-- 别用在：把「有 AI」当卖点——星星图标、渐变光晕、占半屏的聊天框。出色的 App 里几乎没有把聊天框当主屏的。
-- 搬到网页：AI 功能的演示不放假对话，放它改完之后的东西，前后对照。
+### 06 AI on the object
+Intelligence lands directly on the thing the user was already looking at, not in a new dialog. Take one photo and title, description and category fill themselves into the form; say one sentence and get a task card that drops into the timeline.
+- Ask: which existing thing should the result land on? How does the user spot it and fix it in one tap?
+- Do not use for: "we have AI" as a selling point — star icons, gradient glow, a chat box taking half the screen. Outstanding apps almost never make the chat box the home screen.
+- On the web: demo AI by showing the thing after it changed, before and after — never a fake conversation.
 
-### 07 角色承载状态
-用一个角色的样子表达状态，数字退后。压力状态是一张脸；专注时角色在织毛衣；家长报告顶上不是数字，是「你家孩子正在成为一个小创作者」。
-- 先问：这个状态如果是一张脸，现在什么表情？每种样子后面跟一句「所以该做什么」。
-- 别用在：吉祥物贴角落当装饰（角色不随数据变就只是贴纸）；医疗、金融等高风险场景慎用。
-- 搬到网页：空状态、加载、成功与失败，最适合放有状态的角色的四个地方。
+### 07 Character carries state
+A character's face expresses state; numbers step back. Stress is a face; the bean is knitting while you focus; the parent report leads with "your child is becoming a maker", not numbers.
+- Ask: if this state were a face, what expression now? Every look carries one "so do this".
+- Do not use for: a mascot glued to a corner as decoration (a character that does not change with data is a sticker); use with care for medical and finance.
+- On the web: empty states, loading, success and failure — the four places that suit a stateful character.
 
-### 08 可达性定形式
-先为最吃力的用户做，版式就定了，所有人更好用。一整屏就是一个按钮一种蓝；整个产品是把声音变成看得见的东西；为神经多样性人群做的分段和图标所有人都受用。
-- 先问：最吃力的用户（看不清、一只手、在太阳底下、正在跑步）需要这一屏长什么样？
-- 别用在：没有。这条是起点不是风格，它推向大字、高对比、一屏一事——正好。
+### 08 Accessibility sets the form
+Design for the most strained user first; the layout is decided, and it is better for everyone. One screen is one button and one blue; the whole product is making sound visible; segmentation built for neurodivergent users serves everyone.
+- Ask: what does this screen look like for the most strained user (low vision, one hand, in the sun, mid-run)?
+- Do not use for: nothing. This is a starting point, not a style — it pushes toward large type, high contrast, one thing per screen. Exactly right.
 
-## 另外三条（写进每个方向）
+## Three more (into every direction)
 
-1. **字体就是声音**：全场系统默认字的出色 App 一个没有。先定这个产品说话是什么嗓音，再配字体（标题+正文各一种，不要第三种）。
-2. **文案有立场**：写这个产品才会说的话（「什么都不收集。什么都不存。什么都不分享。」），不写「欢迎使用」「立即开始」。
-3. **先说人话，再给数**：指标旁写「低于正常」再给范围；写「右侧」而不是方位角。每个数字旁问：用户知道好坏、知道该做什么吗？
+1. **Type is the voice**: no outstanding app ships entirely in the system default font. Pick the product's speaking voice first, then pair type (display + body, two families, no third).
+2. **Copy has a stance**: write what this product alone would say ("We collect nothing. We store nothing. We share nothing."), never "Welcome" or "Get started".
+3. **Human words before numbers**: "below normal" next to the metric; "right side" instead of an azimuth. For every number ask: does the user know if it is good, and what to do?
 
-## 反向检查表（出色作品里几乎没出现的）
+## The reverse checklist (almost absent from outstanding work)
 
-紫蓝渐变 AI 感、占主屏的聊天框、每张卡片一个彩色图标、五个 tab 平均用力、全场一种系统字体、到处毛玻璃。
+Purple-blue "AI-feel" gradients, a chat box as the home screen, a colored icon on every card, five tabs with equal weight, one system font everywhere, frosted glass everywhere.
 
-## 派生屏参考
+## Derived screens
 
-- **手表**：一屏一个大数加一个图形，状态用整屏底色说。
-- **电视**：一张图占满，文字压左下，导航是左缘一列小图标；次要数据画得极小。
-- **空间**：把数据放回现场——出手角度画在球场实景里，展品放进造出来的环境。
+- **Watch**: one big number plus one graphic per screen; state is the full-screen background color.
+- **TV**: one image fills the screen, text sits bottom-left, navigation is a small icon rail on the left edge; secondary data is tiny.
+- **Spatial**: put the data back into the scene — pitch angle drawn onto the field, exhibits placed into a built environment.

@@ -1,53 +1,57 @@
-# 打磨环：看图、挑刺、改，再看
+# The polish loop: look, nitpick, fix, look again
 
-第一版只是草稿。写完之后坐回去看、看出哪里不对、改、再看——同一个模型，看过自己的截图再改三轮，和写完就交，产出差一个档次。
+The first version is only a draft. The gap between sitting back down to look, spotting what is wrong, fixing it, and looking again — versus shipping what you just wrote — is one quality tier, for the same model.
 
-## 怎么看
+## How to look
 
 ```bash
-python "$IAD/scripts/shot.py" <页面.html>          # 逐屏原尺寸截图，存 polish/<文件名>/round-N/
+python "$IAD/scripts/shot.py" <page.html>          # per-screen full-size screenshots, into polish/<name>/round-N/
 ```
 
-- **必须一屏一屏看原图**。整页长截图缩成一张看，字和间距都糊了，问题看不出来。
-- deck 不滚动：一页一屏，逐页出图逐页看。动画看关键帧。
-- 脚本打印的事实（每屏图形数、文字量）只是提示先看哪里，不能代替看图。
-- 没有看图能力的 runtime：跑脚本拿事实、逐条对 `redlines.md`、如实告知「这版没经过看图打磨」并附截图路径。
+- **Always open the per-screen original images.** A whole-page long screenshot squeezed into one view blurs type and spacing; problems stay invisible.
+- Decks do not scroll: one page per screen, shot and reviewed page by page. Animations are judged on keyframes.
+- The facts the script prints (graphics per screen, text volume) only tell you where to look first; they never replace looking.
+- Runtimes without vision: run the script for facts, walk `redlines.md` item by item, and honestly deliver as "no visual polish this round" with the screenshot paths.
 
-## 看什么（八个问题）
+## What to look at (eight questions)
 
-每轮把答案里**最伤的三处**写进 `polish-log.md`（哪一屏、哪个元素、怎么不对）：
+Each round, write the **three worst problems** into `polish-log.md` (which screen, which element, what is wrong):
 
-1. **首屏三秒**：没看过项目的人三秒内看得出这是什么、给谁的吗？题材世界独有的东西出现在第一眼里了吗？
-2. **主角素材**：方向卡里写的主角素材到位了吗？介绍 App 的页面看得见 App 的界面吗？讲数据的页面数据成了画面吗？
-3. **每一屏的事件**：每一屏有没有让人停一下的东西，还是「小标题＋三张卡片」重复到底？
-4. **层级**：眯眼看每屏，最先跳出来的是不是最重要的那个？
-5. **手艺**：对齐、间距节奏、孤字、难看断行、溢出、裂图、跟周围不是一套的元素。
-6. **手机**：窄屏下同样的问题再问一遍——不是「没坏」就行，是在手机上也像被设计过。
-7. **对照方向卡**：「借的是什么」那几条规则落实了吗？走样在哪？
-8. **摘一件**：去掉哪样东西，这一屏反而更好？
+1. **First-screen three seconds**: can someone who has never seen the project tell what it is and who it is for? Does something unique to this subject's world appear in the first glance?
+2. **Hero material**: is the card's hero material actually there? Does the page introducing an app show the app's UI? Does the data page turn data into the picture?
+3. **An event per screen**: does every screen have something that stops the scroll, or is it "small heading + three cards" all the way down?
+4. **Hierarchy**: squint at each screen — is the most important thing what pops first?
+5. **Craft**: alignment, spacing rhythm, orphan words, ugly wraps, overflow, broken images, elements that do not match the set.
+6. **Phone**: ask the same questions again narrow — not "it did not break", but "does it look designed on a phone too".
+7. **Against the direction card**: did the rules in "what was borrowed" actually land? Where did they drift?
+8. **Remove one thing**: what could you delete and make this screen better?
 
-## 改什么
+## What to fix
 
-一轮只改最伤的三处，改完重新截图再看。不一轮顺手改十几处——看不出哪个改动起作用，也容易改坏好的。先改结构性的（首屏不成立、主角素材缺席、整屏平庸），再改手艺。
+One round fixes only the three worst problems, then screenshot and look again. Never fix a dozen things in one round — you cannot tell which change did what, and you break good things. Structural problems first (first screen fails, hero material missing, whole page generic), then craft.
 
-**哪一屏怎么看都平庸，别修补，推倒重做**：换一种组织信息的办法。重做前先问：一家顶尖工作室接这项目，会在这一屏上多花三天做什么？
+**A screen that stays generic however you look at it: rebuild it**, do not patch. Before rebuilding ask: what would a top studio have spent three more days on, on this screen?
 
-## 看几轮
+## How many rounds
 
-| 阶段 | 轮数 |
-|---|---|
-| 三方向初稿 | 各 1 轮（初稿是给用户选方向的，不用磨到完工，但这轮不能省） |
-| 正式版 | 至少 2 轮，到认真看完找不出三处为止，通常 3–5 轮 |
-| 用户赶时间 | 1 轮，交付时说明 |
+| Stage | Rounds |
+| --- | --- |
+| Each of the three drafts | 1 (drafts exist to pick a direction; this round is not skippable) |
+| Final version | at least 2, until a careful pass finds no three problems — usually 3–5 |
+| User in a hurry | 1, and say so at delivery |
 
-到第 5 轮还在大改 = 问题在方向或结构，不在打磨：停下来，把问题和两个改法告诉用户。
+Still making big changes at round 5 = the problem is in direction or structure, not polish: stop, present what you see and two candidate fixes.
 
-每轮截图都留着。交付时把第一轮和最后一轮首屏并排给用户看一眼——他能看到改了什么。
+Every round's screenshots stay. At delivery, show round-1 and final first screens side by side — the user sees what changed.
 
-## 新鲜上下文评审（借鉴 hallmark）
+## Fresh-context review (borrowed from hallmark)
 
-条件允许时，把截图交给一个**没参与过构建**的 reviewer（子 agent 或另一个会话），只给截图和页面地址，不给方向卡和打磨记录——自己改自己有盲区：作者知道自己想做什么，就看不见实际做出来的什么。reviewer 给结论（推倒重做 / 修复 / 可交付），修什么由你执行并自评分。
+When available, hand the screenshots to a reviewer who **did not take part in the build** (a subagent or another session), with only the screenshots and the page URL — no direction card, no polish log. Self-review has a blind spot: you know what you meant to make, so you stop seeing what you actually made. The reviewer returns a verdict (rebuild / fix / ship); you execute the fixes and grade yourself.
 
-## 验证预算（借鉴 hallmark）
+## Verification budget (borrowed from hallmark)
 
-验证是花销不是免费：一轮批量检查 + 一轮修复，至多一轮确认；每加一次评审就多一轮修复预算。打磨环的轮数上限（正式版 3–5 轮、第 5 轮还在大改说明是方向问题）就是预算的硬约束。
+Verification is spend, not free: one batched inspection + one fix batch, at most one confirming round; every added review costs one more fix batch. The loop's round cap (final version 3–5 rounds; big changes at round 5 mean a direction problem) is the hard budget wall.
+
+## No vision available
+
+A runtime that cannot read screenshots cannot truly polish — but do not skip: run the script for facts, walk `redlines.md` item by item, and say honestly "this version had no visual polish" with the screenshot paths.

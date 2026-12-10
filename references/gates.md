@@ -1,63 +1,63 @@
-# 门禁：地板 / 反射 / 收尾
+# Gates: floor / reflex / finish
 
-分级与豁免机制借鉴 hallmark（MIT, Nutlope/hallmark）的 gates 体系，阈值按我们的场景重订，全部用自己的话重写。
+The tiered waiver system borrows from hallmark (MIT, Nutlope/hallmark); thresholds are reset for this skill's scope and all rewritten in our own words.
 
-每一道门禁带一个级别，级别决定你能不能跟它讨价还价：
+Every gate carries a tier, which decides how much you can argue with it:
 
-- **地板（Floor）**：不可豁免。任何被敬佩的页面都不会故意违反的东西——正确、可达、诚实，外加四条模型条件反射级别的家规。命中即返工，不谈。
-- **反射（Reflex）**：模型不加约束就会掉进去的默认值。有真实理由可以豁免，但必须留痕（见决策戳），写明门禁与这条页面独有的理由。同一个项目豁免超过 3 次，说明那不是例外，是该写进项目 design.md 的家规。
-- **收尾（Finish）**：一臂之外看不见的手艺细节。回答即可，不阻塞交付。
+- **Floor**: never waivable. What no admired page breaks on purpose — correctness, accessibility, honesty — plus four house rules covering model reflexes. Hit one, rework, no discussion.
+- **Reflex**: the default a model falls into without constraints. Waivable with a real reason, but the waiver stays in the deliverable (see the stamp): name the gate and a reason specific to this page. More than 3 waivers in one project means it is not an exception; it belongs in the project's design.md.
+- **Finish**: craft detail invisible at arm's length. Answer it; never blocks delivery.
 
-判定方式：**M** 静态（读代码可判）、**R** 渲染（`scripts/shot.py` 截图后判）、**J** 主观（打磨环八问判）。
+Checked by: **M** static (readable from code), **R** rendered (`scripts/shot.py` screenshots, then judge), **J** subjective (the polish loop's eight questions).
 
-## 地板清单（命中即返工）
+## Floor list (hit one, rework)
 
-1. 每个颜色、每个字体走 `:root` token。token 块之外不许出现字面色值或 `font-family`。
-2. 禁 `transition: all`；动画只动 `transform` 和 `opacity`。
-3. 焦点环 `:focus-visible` 即时出现（不淡入）；每个动画有 `prefers-reduced-motion` 回退。
-4. 320–1920 任何宽度无横向滚动（`html,body { overflow-x: clip }`；禁 `100vw` 宽度）。
-5. 带图的网格轨道 `minmax(0, 1fr)`；大标题 `overflow-wrap: break-word`。
-6. 不编造数字、评价、logo 墙、客户数（红线清单的诚实条款，门禁化）。
-7. 正文对比度 ≥4.5:1。
-8. 假发送：表单打印成功（「已提交」「感谢」）背后却没有任何请求。未接线就空着 endpoint、不打印成功状态。
-9. 纯黑 `#000`、纯白 `#fff` 不直接当色用——向主色相染色（chroma 0.005 起步）。
+1. Every color and font goes through `:root` tokens. No literal color values or `font-family` outside the token block.
+2. Never `transition: all`; animate only `transform` and `opacity`.
+3. `:focus-visible` rings appear instantly (no fade-in); every animation has a `prefers-reduced-motion` fallback.
+4. No horizontal scroll at any width 320–1920 (`html,body { overflow-x: clip }`; never `100vw` widths).
+5. Image-bearing grid tracks use `minmax(0, 1fr)`; display heads use `overflow-wrap: break-word`.
+6. Never invent numbers, quotes, logo walls or customer counts (the honesty clause, as a gate).
+7. Body contrast ≥4.5:1.
+8. The fake send: a form printing success ("Submitted", "Thanks") with no request behind it. Unwired forms stay empty and silent.
+9. Pure `#000` and `#fff` never used as colors — tint toward the anchor hue (chroma 0.005+).
 
-## 反射清单（高频项，豁免须留痕）
+## Reflex list (high-frequency; waivers stay on record)
 
-eyebrow 小标签与拉字距全大写标签、模板标点（中点连接、按钮尾巴箭头）、卡片套卡片、每张卡同款 hover 抬升、UI 状态用 bounce easing、手绘浏览器/OS 窗框（框内有真实内容可豁免一次）、mono 当装饰字、标题里单个变色词、章节全部用同一种间隔方式、AI 导航（左 wordmark 右按钮中链接）不假思索照抄。
+Eyebrow labels and tracked all-caps labels, template punctuation (middle-dot strings, arrows glued to buttons), card inside card, the same hover lift on every card, bounce easing on UI state, hand-drawn browser/OS frames (one frame with real content inside may waive once), mono as costume, one colored word in a heading, every section separated the same way, the AI nav (left wordmark, inline links, right button) built on reflex.
 
-完整谱系见 `redlines.md`；这里列的是最容易在交付前一秒漏掉的高频项。
+Full spectrum in `redlines.md`; these are the ones most often missed one second before delivery.
 
-## 量化阈值（R 渲染判定，shot.py 实测后逐条过）
+## Quantified thresholds (R-rendered; verify with shot.py, then walk one by one)
 
-- Hero 在 1280×800 无滚动完整可见：标题、一句话、主操作都在首屏。
-- 任何一屏（900px 高的窗口）不超过约 80 词；hero 只有三样：标题、一句话、动作。
-- 1920 宽下容器有 `max-width`（1360–1520）且居中；边距 ≥120px；列数不随宽度增加。
-- 章节间距 ≥120px 且彼此不完全相同；标题的上间距 ≥ 2 倍下间距。
-- 正文行长 45–75ch、字号 ≥16px；h2 中位数 ≥40px（1440 宽实测）。
-- hero 之后的照片不超过页面 1/3，不连续两屏照片主导。
-- 一种主按钮样式、一种容器宽度、每层嵌套一种圆角。
-- 居中标题组不多于左对齐标题组。
+- The hero is fully visible at 1280×800 without scrolling: headline, one sentence, primary action.
+- Any 900px-tall window holds at most ~80 words; the hero is three things: headline, one sentence, actions.
+- At 1920 wide the container has a `max-width` (1360–1520) and is centered; gutters ≥120px; column count never grows with width.
+- Section gaps ≥120px and not all identical; the space above a heading ≥ 2× the space below it.
+- Body measure 45–75ch, ≥16px; median h2 ≥40px measured at 1440.
+- Below the hero, photographs cover at most ⅓ of the page; never two photo-led screens in a row.
+- One primary button style, one container width, one radius per nesting level.
+- Centered heading groups never outnumber left-aligned ones.
 
-## 决策戳（stamp）
+## The stamp
 
-CSS 第一行注释写本轮决策，让产出自带账本（豁免也写在这里）：
+Line 1 of the CSS records this build's decisions, so the deliverable carries its own ledger (waivers included):
 
 ```css
-/* iaw · 形状:工作台 · 现实形状:一天的时间线 · 签名物件:时长胶囊 · waive:47b(一个终端框,里面是真实部署日志) · 弱项:具体性——首屏像任意 dev 工具,已换真实日志 */
+/* iaw · shape: workbench · real shape: a day as a timeline · signature: duration pills · waive: 47b (one terminal frame, real deploy log inside) · weakest: specificity — first screen reads like any dev tool, swapped in the real deploy log */
 ```
 
-「弱项」来自下面的开工六问，写最弱的一轴和补救动作，不凑数、不发明弱点。
+"weakest" comes from the six pre-build questions below: name the weakest axis and the fix, never invent a weakness.
 
-## 开工六问（写代码前给计划中的页面打分，1–5，任一 <3 先改再写）
+## Six pre-build questions (score the planned page 1–5; anything under 3, fix before writing)
 
-| 轴 | 3 分 | 5 分 |
-|---|---|---|
-| 立意 | 有个基调 | 有一个读者可以反驳的主张 |
-| 层级 | 要看第二眼才懂 | 眯眼测试通过 |
-| 执行 | 两三处松散细节 | 一次通过门禁 |
-| 具体性 | 符合类目平均水平 | 只可能属于这个产品 |
-| 克制 | 多留了一处装饰 | 删掉过一样自己喜欢的东西 |
-| 变化 | 与最近三次交付仅一两个结构轴不同 | 与它们几乎无重叠 |
+| Axis | 3 | 5 |
+| --- | --- | --- |
+| Argument | has a tone | has a claim a reader could disagree with |
+| Hierarchy | needs a second look | survives the squint test |
+| Execution | two or three loose details | passes the gates first time |
+| Specificity | fits the category average | could belong to no other product |
+| Restraint | kept one decoration too many | cut something you liked |
+| Variety | differs from the last three deliveries on one or two structural axes | shares almost nothing with them |
 
-（六问框架借鉴 hallmark 的 pre-emit critique，轴与判据按我们的打磨环八问对齐重订。）
+(The six-question frame borrows hallmark's pre-emit critique; axes and criteria are realigned to our polish loop's eight questions.)

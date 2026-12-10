@@ -1,72 +1,70 @@
-# 三方向门：三种好设计，不是三种皮
+# Three directions: three good designs, not three skins
 
-任何新视觉设计，先出 3 个**结构不同**的真实初稿给用户选。100% 触发，指定风格或品牌也不豁免。摆出来就停，等用户选。选择落档 `direction-approved.md`（记展示的版本、截图路径、用户原话）。
+Any new visual design ships three **structurally different** real drafts for the user to choose from. 100% trigger rate; a named style or brand does not waive it. Present and stop, waiting for the choice. The choice is recorded in `direction-approved.md` (versions shown, screenshot paths, the user's exact words).
 
-豁免（须记录原话/理由）：用户本会话明说跳过；同项目已定方向后的迭代；纯机械操作（转 PDF、改文字、修 bug）。
+Exemptions (must be recorded with the user's words or a reason): the user explicitly skips it this session; iterations on a direction already chosen in the same project; purely mechanical operations (PDF conversion, copy edits, bug fixes).
 
-## 历史教训（为什么这样做）
+## History lessons (why this process exists)
 
-1. **三版只换皮**：同一骨架换配色字重，用户盲选输——差异必须落在版式结构上。
-2. **隐喻用力过猛**：整页做成档案柜/地铁图，去掉了信息反而不清楚。
-3. **禁令太多变无聊**：把流行外观家族全列成禁令，三版一起退到规整无聊。结论：**加选项，不加禁令**。外观家族本身不是问题，三版挤同一家族才是。
+1. **Three versions that only swap skins**: same skeleton, different colors and font weights — the user's blind pick loses. Differences must land on layout structure.
+2. **Metaphor overdose**: the whole page becomes a filing cabinet or a subway map, and removing it would make the information clearer.
+3. **Too many bans turn boring**: listing every popular look as a ban made all three versions retreat into tidy dullness. Conclusion: **add options, not bans**. A look family is not a problem; three versions squeezed into one family is.
 
-## 流程
+## Process
 
-### Phase 1 · 澄清（全项目唯一提问轮，一次问全）
-最多 3 问：受众 / 核心信息 / 情感基调 / 输出格式。同时一次要全参考材料：项目名、logo/品牌色/VI、「就要那种感觉」的截图。没有就说「你看着办」。用户不回应不枯等：按最佳判断补齐假设（标 assumption）继续做。
+### Phase 1 · Clarify (the only question round; ask everything at once)
+At most 3 questions: audience / core message / emotional register / output format. Also ask for all reference material at once: project name, logo / brand colors / VI, "I want it to feel like this" screenshots. If there is nothing, say "use your judgment". If the user does not respond, do not wait: fill in assumptions (marked as assumptions) and keep going.
 
-### Phase 2 · 顾问式重述
-用自己的话重述本质需求与没说出口的期待，以「我直接做 3 个不同方向的真实版本给你看」结尾——没看到视觉之前的选择是无效的。
+### Phase 2 · Advisory restatement
+Restate the essential need and the unspoken expectation in your own words, ending with "I will build three structurally different real versions for you to look at" — a choice made before seeing visuals is worthless.
 
-### Phase 3 · 固化 spec
-写共同输入：项目是什么、受众场景、核心信息分点、情感基调、**输出格式与尺寸（三版必须统一）**、图片需求。只写「要说什么」，不写「长什么样」。
+### Phase 3 · Freeze the spec
+Write the shared input: what the project is, audience and scene, core message as bullet points, emotional register, **output format and size (identical across all three)**, image needs. It only says "what to communicate", never "what it looks like".
 
-### Phase 4 · 六候选 → 六方向卡 → 挑三张
+### Phase 4 · Six candidates → six direction cards → pick three
 
-三套逻辑各出两个候选：
+Three logics, two candidates each:
 
-- **最佳设计师 ×2**：预算无上限时最适合这题材的两位气质不同的设计师（大胆/克制，或西方/东亚）。启用他的思维从头做，不模仿某件作品的外观。别总用同几个名字：Pentagram、原研哉之外还有吕敬人、杉浦康平、田中一光、服部一成、Irma Boom、Experimental Jetset、Studio Dumbar……
-- **现实参照 ×2**：**同一媒介**里核实过的出色作品（App 找 App Store Awards 入围、网站找 Awwwards、deck 找出版物提案、信息图找 SND/Malofiej 获奖）。跨媒介参照实测不是过头就是无聊。能截图就亲眼看、量数字（网格几栏、字号比、主色占比、图文关系），量出来的数替掉形容词。截不到就如实写「未亲眼看到」。
-- **风格轮盘 ×2**：取当前秒数 S，从你掌握的风格库里抽 `S % N + 1` 号。作用是把你带去自己不会主动选的地方。
+- **Best designer ×2**: the two designers (or studios) with different temperaments you would hire with an unlimited budget (bold / restrained, or Western / East Asian). Run their thinking from scratch; never imitate a specific work. Beyond the usual names (Pentagram, Kenya Hara): Jing Ren Lyu, Seiichi Suga, Ikko Tanaka, Kazumasa Nagai, Irma Boom, Experimental Jetset, Studio Dumbar...
+- **Real reference ×2**: excellent works in the **same medium**, verified (apps → App Store Awards nominees; sites → Awwwards; decks → published decks and proposals; infographics → SND/Malofiej winners). Cross-medium references reliably come out overwrought or dull. Screenshot them and look; measure numbers (grid columns, type ratio, dominant color share, image-text relationship) and let measured numbers replace adjectives. If you cannot screenshot it, write "not seen first-hand" on the card.
+- **Style roulette ×2**: take the current second S, pick entry `S % N + 1` from your style library. The point is to go where you would never go on your own.
 
-**借一层，不借一身**（所有有来源的候选）：
+**Borrow one layer, not the whole body** (every sourced candidate):
 
-| 层 | 是什么 | 怎么对待 |
-|---|---|---|
-| 问题 | 它替用户解决什么 | 谁都可以解决 |
-| 机制 | 结构：主屏形态、数据的形状、信息顺序、网格关系、一种交互 | **可借** |
-| 表达 | 配色、字体、形状语言、插画、文案口气——它的脸 | **不借，从这次题材重新长** |
+| Layer | What it is | Treatment |
+| --- | --- | --- |
+| Problem | what it solves for its users | anyone may solve it |
+| Mechanics | structure: home-screen form, the shape of data, information order, grid relationships, one interaction | **borrowable** |
+| Expression | colors, type, shape language, illustration, copy voice — its face | **never borrowed; regrown from this subject** |
 
-- 一个来源只借一条机制，写成一句不带它外观的话。「进度是实心加刻度的条」是机制；「蓝底黄胶囊」是表达。
-- 机制尽量**跨类目借**：记账 App 借潮汐 App 的曲线，菜谱 App 借相机 App 的拨盘，自然就不像。
-- 画面最显眼的一处必须是自己的：题材里才有的东西。借来的是骨头，题材是脸。
-- 做完跑认得出测试：和参照并排，两边字都当看不见——熟悉原作的人会不会说「这是它的新版本」？会 → 换表达层重做。说得出口的是借鉴，需要藏的多半是抄。
+- Borrow one mechanic per source, written as one sentence with none of its looks. "Progress is a solid pill over tick marks" is mechanics; "blue background, yellow pills" is expression.
+- Prefer **cross-category borrowing**: a ledger app borrows a tide app's curve; a recipe app borrows a camera app's dial. It naturally stops looking like a copy.
+- The most visible element on the page must be your own: something only this subject has. The borrowed mechanic is the bone; the subject is the face.
+- Afterward, run the recognition test: side by side with the reference, both treated as textless — would someone who knows the original call yours its new version? If yes, redo the expression layer. If you can say it out loud, it is homage; if you have to hide it, it is theft.
 
-**六张方向卡**（每张一段，写进项目 `directions.md`）：
+**Six direction cards** (one paragraph each, written into the project's `directions.md`):
 
-| 栏 | 写什么 |
-|---|---|
-| 逻辑与来源 | 设计师 / 作品（附参照路径）/ 轮盘几号 |
-| 借的是什么 | 那条机制，一句不带原作外观的话 + 量出的数 |
-| 不借的、自己长的 | 原作表达层明确不拿的；颜色/字体/形状从题材哪里来 |
-| 主角素材 | 真图、生成图、程序化材质、数据图像、巨字…… |
-| 骨架 | 版式结构一句话 |
-| 胆量花在哪 | 唯一一处最大胆的地方 |
-| form 来自内容的哪里 | 这个设计里哪个东西是题材才有的 |
+| Field | What to write |
+| --- | --- |
+| Logic and source | designer / work (with reference path) / roulette number |
+| What was borrowed | the mechanic, one sentence with none of its looks + measured numbers |
+| What was not borrowed, what grew here | the expression layer explicitly not taken; where this design's colors / type / shapes come from |
+| Hero material | real photo, generated image, procedural texture, data graphic, giant type... |
+| Skeleton | the layout structure in one sentence |
+| Where the boldness went | the single boldest move |
+| Where the form comes from | which element belongs to this subject alone |
 
-**不画缩略图页**：卡要具体到读卡的人能想出那一屏长什么样。写不具体 = 候选没想清楚，换来源重写。
+**No thumbnail pages**: a card must be concrete enough that a reader can picture the screen. A card you cannot picture = the candidate was never thought through; swap the source and rewrite.
 
-**挑三张**（按序）：① 单看就够好；② 三张彼此骨架不同、气质不同、不挤同一家族；③ 不撞最近项目用过的样子；
+**Pick three** (in order): ① good enough on its own; ② skeletons differ, temperaments differ, not one look family; ③ no clash with recent projects; ④ at most one overwrought — and only when the content truly needs it (remove the device: if the information gets clearer, it was excess).
 
-**镜像测试**（借鉴 hallmark）：同个类目的相邻需求（隔壁产品、隔壁题材），会不会得到一模一样的组合？会，换掉一个决策并写明是哪个。与外观账本互补：账本防「和自己重复」，镜像测试防「和整个类目同质」。放在交付前的自检里跑，不占开工时间。④ 用力过头的最多一张，且只在内容真需要时——把手法去掉信息更清楚，它就是过头。
+When the user names a style: all six candidates are interpretations inside that context. "Apple style" is a context, not a design.
 
-用户指定风格时：六个候选都在那个语境里各出一种诠释。「Apple 风格」是一个语境不是一个设计。
+### Phase 5 · Build and self-check
+Each version is built independently (subagents in parallel, each holding only the spec + its own card + shared material; otherwise serial, never reading the finished versions). Same content across all three; the user's real content, no Lorem. Each version passes one polish-loop round before it is shown.
 
-### Phase 5 · 构建与自检
-每版独立做（有 subagent 就并行，各只拿 spec + 自己的卡 + 共用素材，互不参考；没有就串行，每版开工前不看已做的版本）。三版同内容只换设计；用户真实内容，不用 Lorem。每版过 1 轮打磨环再摆出来。
+### Phase 6 · Present, then stop
+Show all three complete versions, each with its card summary (source, what was borrowed, hero material) + one "where the form comes from" sentence; mention the other three candidates as alternates in one or two sentences. **Present and end the turn**, waiting for the choice — even unattended.
 
-### Phase 6 · 展示，然后停
-三张完整版一起摆，每版附方向卡摘要（来源、借了什么、主角素材）+ 一句「form 来自内容的哪里」；另三个候选一两句话作备选。**摆出来就结束回合等选择**，无人值守也一样。
-
-### Phase 7 · 选择之后
-选择与用户原话写入 `direction-approved.md`；品味表态逐字记下并写明适用范围；混合选择（「A 的布局 + C 的颜色」）照做并记下他混的是哪两栏。交付后记一笔外观账（项目名 + 来源 + 用过的参照），下次连参照一起避开。
+### Phase 7 · After the choice
+Record the choice and the user's exact words in `direction-approved.md`; taste statements recorded verbatim with scope; mixed choices ("A's layout + C's colors") are honored and the mixed columns recorded — that is more useful than the color picked. After delivery, add an appearance-ledger entry (project + source + references used).

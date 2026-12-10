@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-interface-as-world · 打磨环截图工具（TCP-CDP 版，零第三方依赖）
-用法:
-  python shot.py <页面.html> [--width 1440] [--height 900] [--mobile] [--out 目录] [--full]
-依赖: Windows 自带 Edge 或本机 Chrome。不需要 playwright、不需要 websocket 包。
-原理: 无头浏览器 --remote-debugging-port=TCP → HTTP /json 发现 → 裸 WebSocket 握手
-      → CDP: Emulation 设视口 → 导航等加载 → Runtime.evaluate 取 scrollHeight →
-      Page.captureScreenshot 逐屏 clip（captureBeyondViewport，无需滚动）。
-说明: 本机 Chrome/Edge 157+ 的 --screenshot 一次性旗标与 --remote-debugging-pipe
-      均静默失效，TCP 端口是实测唯一可用通道。
+interface-as-world · polish-loop screenshot tool (TCP-CDP edition, zero third-party deps)
+
+Usage:
+  python shot.py <page.html> [--width 1440] [--height 900] [--mobile] [--out DIR] [--full]
+
+Dependencies: the built-in Windows Edge or a local Chrome. No playwright, no websocket package.
+How it works: headless browser with --remote-debugging-port (TCP) -> HTTP /json discovery ->
+raw WebSocket handshake -> CDP: Emulation sets the viewport -> navigate and wait ->
+Runtime.evaluate reads scrollHeight -> Page.captureScreenshot clips each screen
+(captureBeyondViewport, no scrolling needed).
+
+Note: on Chrome/Edge 157+ the one-shot --screenshot flag and --remote-debugging-pipe both
+fail silently (tested: RC 0, no logs, no output). The TCP port is the only working channel
+on this machine; a relative --user-data-dir also makes headless browsers die at launch.
 """
 import argparse, base64, json, os, re, shutil, socket, struct, subprocess, sys, time
 import urllib.request
@@ -43,7 +48,7 @@ def free_port():
 
 
 class WS:
-    """最小 WebSocket 客户端（RFC6455 子集）：文本帧收发、分片、ping/pong。"""
+    """Minimal WebSocket client (RFC6455 subset): text frames, fragmentation, ping/pong."""
 
     def __init__(self, url, timeout=20):
         m = re.match(r"ws://([^:/]+):(\d+)(/.*)", url)
@@ -58,24 +63,24 @@ class WS:
         while b"\r\n\r\n" not in resp:
             chunk = self.sock.recv(4096)
             if not chunk:
-                raise ConnectionError("WS 握手失败")
+                raise ConnectionError("WS handshake failed")
             resp += chunk
         if b" 101 " not in resp.split(b"\r\n", 1)[0]:
-            raise ConnectionError("WS 握手被拒: " + resp[:120].decode("utf-8", "ignore"))
+            raise ConnectionError("WS handshake refused: " + resp[:120].decode("utf-8", "ignore"))
         self.buf = resp.split(b"\r\n\r\n", 1)[1]
 
     def _read_exact(self, n, deadline):
         while len(self.buf) < n:
             remain = deadline - time.time()
             if remain <= 0:
-                raise TimeoutError("WS 读取超时")
+                raise TimeoutError("WS read timed out")
             self.sock.settimeout(min(1.0, remain))
             try:
                 chunk = self.sock.recv(65536)
             except (socket.timeout, TimeoutError):
                 continue
             if not chunk:
-                raise ConnectionError("WS 已关闭")
+                raise ConnectionError("WS closed")
             self.buf += chunk
         out, self.buf = self.buf[:n], self.buf[n:]
         return out
@@ -93,11 +98,11 @@ class WS:
         return b0 & 0x80, op, payload
 
     def recv_message(self, deadline):
-        """返回一条完整文本消息；处理分片与 ping。"""
+        """Return one complete text message; handles fragmentation and pings."""
         parts = []
         while True:
             fin, op, payload = self._recv_frame(deadline)
-            if op == 9:  # ping → pong
+            if op == 9:  # ping -> pong
                 self._send(0x8A, b"")
                 continue
             if op == 8:
@@ -140,7 +145,7 @@ class CDP:
                 if "error" in msg:
                     raise RuntimeError(f"{method}: {msg['error']}")
                 return msg.get("result", {})
-            # 其他事件/应答：丢弃（本工具不需要事件）
+            # other events/replies: discard (this tool needs no events)
 
 
 def wait_page_ready(cdp, settle=0.6, max_wait=25):
@@ -163,10 +168,10 @@ def wait_page_ready(cdp, settle=0.6, max_wait=25):
     time.sleep(settle)
 
 
-def launch_and_connect(exe, port, udd):
+def launch_and_connect(exe, port, user_data_dir):
     proc = subprocess.Popen(
         [exe, "--headless=new", "--disable-gpu", "--no-first-run",
-         "--user-data-dir=" + udd, f"--remote-debugging-port={port}", "about:blank"],
+         f"--user-data-dir={user_data_dir}", f"--remote-debugging-port={port}", "about:blank"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     deadline = time.time() + 20
     while time.time() < deadline:
@@ -175,8 +180,7 @@ def launch_and_connect(exe, port, udd):
                 tabs = json.loads(r.read())
             pages = [t for t in tabs if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
             if pages:
-                cdp = CDP(pages[0]["webSocketDebuggerUrl"])
-                return proc, cdp
+                return proc, CDP(pages[0]["webSocketDebuggerUrl"])
         except (OSError, ValueError, ConnectionError, socket.timeout):
             pass
         time.sleep(0.5)
@@ -186,11 +190,12 @@ def launch_and_connect(exe, port, udd):
 
 def shoot(exe, url, out_dir, vw, vh, mobile, max_screens, full):
     port = free_port()
-    udd = str(Path(out_dir).resolve() / "_udd")  # 必须绝对路径：相对路径会让无头浏览器启动即死
+    udd = str(Path(out_dir).resolve() / "_udd")  # absolute required: a relative
+    # --user-data-dir makes headless browsers die at launch (tested)
     os.makedirs(udd, exist_ok=True)
     proc, cdp = launch_and_connect(exe, port, udd)
     if not cdp:
-        raise RuntimeError("浏览器调试端口未就绪（20s 超时）")
+        raise RuntimeError("browser debugging port not ready (20s timeout)")
     try:
         cdp.send("Page.enable")
         cdp.send("Emulation.setDeviceMetricsOverride",
@@ -203,7 +208,7 @@ def shoot(exe, url, out_dir, vw, vh, mobile, max_screens, full):
 
         out_dir.mkdir(parents=True, exist_ok=True)
         shots = []
-        if full:
+        if full:  # one whole-page capture
             png = cdp.send("Page.captureScreenshot",
                            {"format": "png", "captureBeyondViewport": True}, timeout=60)
             p = out_dir / "full-page.png"
@@ -246,11 +251,11 @@ def facts(html_path, total, vh):
     svg = len(re.findall(r"<svg\b", html, re.I))
     emoji = len(re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", html))
     n = max(1, -(-total // vh)) if total else "?"
-    print(f"总高度≈{total}px（{n} 屏）  <img>={imgs}  <svg>={svg}  emoji字符={emoji}")
+    print(f"total height ~{total}px ({n} screens)  <img>={imgs}  <svg>={svg}  emoji chars={emoji}")
     if emoji:
-        print("[黄灯] 有 emoji 字符——该是图的地方放真的图？")
+        print("[WARN] emoji characters present — real images where images belong?")
     if imgs == 0 and svg == 0 and total and total > vh * 2:
-        print("[黄灯] 多屏且无任何图形——检查「连续几屏只有文字和框」")
+        print("[WARN] multiple screens with no graphics — check for text-only screens")
 
 
 def main():
@@ -258,10 +263,10 @@ def main():
     ap.add_argument("html")
     ap.add_argument("--width", type=int, default=1440)
     ap.add_argument("--height", type=int, default=900)
-    ap.add_argument("--mobile", action="store_true", help="390x844 手机视口")
-    ap.add_argument("--out", default=None, help="输出目录，默认 ./polish/<文件名>/round-N")
+    ap.add_argument("--mobile", action="store_true", help="390x844 phone viewport")
+    ap.add_argument("--out", default=None, help="output dir, default ./polish/<name>/round-N")
     ap.add_argument("--max-screens", type=int, default=12)
-    ap.add_argument("--full", action="store_true", help="只出一张整页长图")
+    ap.add_argument("--full", action="store_true", help="single whole-page capture")
     a = ap.parse_args()
     if a.mobile:
         a.width, a.height = 390, 844
@@ -273,34 +278,34 @@ def main():
     else:
         src = Path(a.html).resolve()
         if not src.exists():
-            sys.exit(f"找不到 {src}")
+            sys.exit(f"not found: {src}")
         url = src.as_uri()
         src_name = src.stem
     browsers = find_browsers()
     if not browsers:
-        sys.exit("未找到 Edge/Chrome")
+        sys.exit("no Edge/Chrome found")
     out_dir = Path(a.out) if a.out else Path("polish") / src_name
     rounds = sorted(out_dir.glob("round-*"), key=lambda p: p.name)
     rnd = out_dir / f"round-{(int(rounds[-1].name.split('-')[1]) if rounds else 0) + 1:02d}"
     shots, total = [], 0
     for exe in browsers:
-        print(f"尝试浏览器: {exe}  视口: {a.width}x{a.height}")
+        print(f"trying browser: {exe}  viewport: {a.width}x{a.height}")
         try:
             shots, total = shoot(exe, url, rnd, a.width, a.height,
                                  a.mobile, a.max_screens, a.full)
             break
         except (RuntimeError, TimeoutError, ConnectionError, OSError) as e:
-            print(f"  失败: {e}，换下一个浏览器")
+            print(f"  failed: {e}, trying next browser")
             shots = []
     if not shots:
-        sys.exit("所有浏览器均失败：请手动逐屏截图，对照 references/polish-loop.md 八问检查")
+        sys.exit("all browsers failed: take screenshots manually and walk references/polish-loop.md")
     for p in shots:
         print("OK " + str(p))
     if src:
         facts(src, total, a.height)
     else:
-        print(f"总高度≈{total}px")
-    print(f"逐张打开 {rnd} 下的截图，写下最伤的三处，改，再跑一轮（round 号自动 +1）")
+        print(f"total height ~{total}px")
+    print(f"open every screenshot in {rnd}, write down the three worst problems, fix, run again (round number auto-increments)")
 
 
 if __name__ == "__main__":

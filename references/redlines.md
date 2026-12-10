@@ -1,66 +1,66 @@
-# 红线：反 AI 味与可读性底线
+# Redlines: anti-AI-slop and readability floors
 
-AI slop 是默认值，不主动避开就会发生，而且默认值会变：2024 是紫渐变和 emoji，2026 是更「有品位」的样子。只禁上一代 slop 等于在打上一场仗。
+AI slop is the default; it happens unless you actively avoid it — and the default changes: 2024 was purple gradients and emoji, 2026 is the "tasteful" version. Banning only the previous generation's slop is fighting the last war.
 
-## 2026 年的 AI 默认外观
+## The 2026 AI default look
 
-1. **暖奶油底（≈#F4F1EA）＋高反差衬线标题＋陶土色点缀（≈#D97757）**——模型最容易滑进去的家。它本身不丑，但与题材无关地出现，读起来就是「AI 做的」。
-2. 近黑底＋单一亮色点缀（酸绿/朱红）。
-3. 报纸式版面：细线分栏、零圆角、密集分栏。
-4. SaaS 卡片套件：内容切成一样的圆角卡片，同一圆角同一层浅灰阴影，渐变当装饰。
-5. **模板装饰**：标题上一行拉字距的全大写小标签、「A · B · C」中点连接、按钮尾巴的「→」、标题只给一个词换色/斜体、内容不是序列却用 01/02/03、用 #111 代替黑、等宽字体做小数据标签。
+1. **Warm cream background (≈#F4F1EA) + high-contrast serif headlines + terracotta accents (≈#D97757)** — the home every model drifts to. It is not ugly; it just appears regardless of subject, so it reads as "AI-made".
+2. Near-black background + one bright accent (acid green / vermilion).
+3. Newspaper layout: thin rules, zero radius, dense columns.
+4. SaaS card kit: content cut into identical rounded cards, same radius, same gray shadow, gradients as decoration.
+5. **Template decoration**: a tracked all-caps kicker above every heading, "A · B · C" middle-dot strings, arrows glued to buttons, one word in the headline recolored or italicized, 01/02/03 numbering on non-sequences, #111 instead of black, mono for small data labels.
 
-**两类分开对待**：1–4 是**外观家族**——流行是因为好看，用了不算错，三版挤同一家族或每项目都长这样才是问题。5 是**模板装饰**——顺手出现的小动作，删掉没代价，brief 要就照做，否则删掉。
+**Two kinds, treated differently**: 1–4 are **look families** — popular because they work; using one is not an error, squeezing all three drafts into one family or repeating it across projects is. 5 is **template decoration** — reflexive little moves with no cost to delete; delete unless the brief asked.
 
-## 上一代 slop（仍要避开）
+## Previous-generation slop (still banned)
 
-- **紫→粉→蓝全屏渐变**、rainbow gradient、mesh gradient 铺满。
-- **左彩条圆角卡片**（`border-left: 4px solid blue` 的 AI 味签名卡片）。强调改用背景对比、字重字号对比、细分隔线，或不分卡片。
-- **emoji 装饰**：标题前的 🚀⚡✨🎯、feature 列表的 ✅。除非品牌本身用 emoji（Notion、Slack 那种）。没图标用真图标库（Lucide/Heroicons/Phosphor）。
-- **SVG 手画人物动物**：五官错位一眼廉价。几何、图标、数据图、等高线、程序化纹理不在此列，往往是纯代码能做出的最好主角。
-- **过多 iconography**：不是每个标题都要图标，滥用像玩具。
-- **Data slop**：编造的「10,000+ happy customers」「99.9% uptime」、装饰性 metric 卡。没真数据留诚实占位或问用户。
-- **Quote slop**：编造的用户评价和名人名言。没有就留占位。
+- **Purple → pink → blue full-screen gradients**, rainbow gradients, mesh gradients everywhere.
+- **Rounded card with a left accent stripe** (`border-left: 4px solid blue`) — the AI-dashboard signature. Emphasis via background contrast, weight/size contrast, hairlines, or no cards.
+- **Emoji as decoration**: 🚀⚡✨🎯 before headings, ✅ in feature lists — unless the brand itself uses emoji (Notion, Slack style). No icon library handy: Lucide / Heroicons / Phosphor.
+- **Hand-drawn SVG people and animals**: misaligned features, instantly cheap. Geometry, icons, data graphics, contour lines, procedural texture are exempt — often the best hero material pure code can make.
+- **Icon overload**: not every heading needs an icon; over-iconed UIs read as toys.
+- **Data slop**: invented "10,000+ happy customers", "99.9% uptime", decorative metric cards. No real data → honest placeholder or ask.
+- **Quote slop**: invented testimonials and celebrity quotes. None → placeholder or ask.
 
-## 字体
+## Type
 
-- ❌ 烂大街：Inter（AI 默认）、Roboto、Arial/Helvetica、纯 system stack、Fraunces、Space Grotesk。
-- ✅ 有特点的 display+body 配对：衬线 display + 无衬线 body（editorial）、Mono display + sans body（technical）、Heavy display + light body（对比）。Google Fonts 冷门好选项：Instrument Serif、Cormorant、Bricolage Grotesque、JetBrains Mono。中文：思源宋体/黑体、霞鹜文楷、得意黑，看嗓音配。
-- 不凭空发明字体名。
+- ❌ Overused: Inter (the AI default), Roboto, Arial/Helvetica, plain system stack, Fraunces, Space Grotesk.
+- ✅ A display + body pairing with character: serif display + sans body (editorial), mono display + sans body (technical), heavy display + light body (contrast). Google Fonts underdogs: Instrument Serif, Cormorant, Bricolage Grotesque, JetBrains Mono. For Chinese: Source Han Serif/Sans, LXGW WenKai, MiSans — matched to the voice.
+- Never invent a font name.
 
-## 色彩
+## Color
 
-- 有品牌色 → 用品牌色，缺的 token 用 oklch 插值（调亮度色相不漂移，比 hsl 好）。
-- 没有品牌色 → **从题材里采**：材料、产地、器物、真图里的主导色。每个颜色写一句「为什么是这个色」，写不出这句话就是在抄配方。
-- ❌ 不要拿任何模型厂商的品牌色当「安全默认」——那正是 AI 默认外观第一条。
-- ❌ 夜间模式不要随手 invert。不想做就不做。
+- Brand colors exist → use them; missing tokens interpolated in oklch (hue does not drift, unlike hsl).
+- No brand colors → **sample from the subject**: materials, origin, objects, dominant colors of real photos. Every color carries one sentence of "why this color"; if you cannot write it, you copied a recipe.
+- ❌ Never use any model vendor's brand colors as a "safe default" — that is AI-default look rule #1.
+- ❌ Dark mode is never a flip. Rework saturation, contrast and accents; if you do not want to do that, do not ship dark mode.
 
-## 布局
+## Layout
 
-- ❌ Bento grid 泛滥：除非信息结构真的适合。
-- ❌ 大 hero + 3 列 features + testimonials + CTA 的万能落地页公式。
-- 留白要是构图，不是内容缺席。
+- ❌ Bento grid everywhere: only when the information structure truly fits.
+- ❌ Big hero + 3-column features + testimonials + CTA, the universal landing formula.
+- Whitespace must be composition, not absence of content.
 
-## 可读性硬底线（任何风格不豁免）
+## Readability floors (no style waives these)
 
-| 场景 | 正文 | 标签 |
-|---|---|---|
-| 网页 | ≥14px | ≥12px |
-| Deck（1920×1080） | ≥24px | ≥16px |
-| 手机看的 1080 宽长图 | ≥36px | ≥28px |
-| 手机原型（390 宽） | ≥16px | — |
+| Surface | Body | Labels |
+| --- | --- | --- |
+| Web | ≥14px | ≥12px |
+| Deck (1920×1080) | ≥24px | ≥16px |
+| Long image viewed on phone (1080 wide) | ≥36px | ≥28px |
+| Phone prototype (390 wide) | ≥16px | — |
 
-正文对比度 ≥4.5:1。
+Body contrast ≥4.5:1.
 
-## 诚实内容
+## Honest content
 
-不编造数据、评价、logo 墙、奖项。没有就留诚实占位（灰块加「插画位 1200×800」这种）或问用户。
+Never invent numbers, quotes, logo walls, awards. Missing → honest placeholder (a gray block labeled "illustration 1200×800") or ask the user.
 
-## 文案黑名单（借鉴 hallmark gate 19/63/70）
+## Copy blacklist (borrowed from hallmark gates 19/63/70)
 
-- **buzzwords**：seamless、robust、empower、supercharge、elevate、effortless、unlock、unleash、next-generation、world-class、best-in-class、future-proof；中文对应：赋能、打造、引领、极致体验、一站式。写产品做什么，用它自己的名词。
-- **反驳式排比**：「不是 X。是 Y。」连用三次以上，AI 腔签名句式。
-- **填充开场**：「为现代团队打造」「在当今数字化时代」。
-- **模板标点**：中点连接的元信息串（A · B · C）、粘在按钮文字后的箭头（了解更多 →）、装饰性状态圆点。
-- **库存次按钮**：主按钮旁永远并排「了解更多」「开始使用」，删掉或换成这条页面真正需要的动作。
-- **假发送**：表单背后没有请求却打印成功状态。未接线就空着，不假装。
+- **Buzzwords**: seamless, robust, empower, supercharge, elevate, effortless, unlock, unleash, next-generation, world-class, best-in-class, future-proof; Chinese counterparts: 赋能、打造、引领、极致体验、一站式. Say what the product does, in its own nouns.
+- **Rebuttal cadence**: "Not X. It's Y." three or more times — an AI signature rhythm.
+- **Filler openers**: "Built for the modern team", "In today's digital landscape".
+- **Template punctuation**: middle-dot meta strings (A · B · C), arrows glued to button text (Learn more →), decorative status dots.
+- **Stock secondary button**: a "Learn more" / "Get started" forever beside the primary — delete it, or replace with the action this page actually needs.
+- **The fake send**: a form printing success with no request behind it. Unwired → empty and silent, no pretending.

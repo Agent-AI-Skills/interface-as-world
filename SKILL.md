@@ -1,74 +1,72 @@
 ---
 name: interface-as-world
-version: 1.1.0
-description: 界面即世界——设计工作室级的高保真原型/网站/PPT/宣传图方法论。任何新视觉设计 100% 先出三方向真实初稿再执行；分级门禁+量化阈值卡住 AI 味；零依赖脚本（Edge/Chrome 无头截图）。触发：做原型、App原型、网站/落地页、PPT/幻灯片、信息图、小红书图文、App Store 宣传图、UI 设计、设计评审、「做个XX的页面/好看的设计」；产出平庸（卡片列表+五tab）需提质时。工程实现（构建/组件架构/后端）不负责。
+version: 1.2.0
+description: "Studio-grade UI design methodology for high-fidelity prototypes, websites, decks and promo graphics. Any new visual design starts with three structurally different real drafts before execution; tiered gates and quantified thresholds keep AI slop out; zero-dependency scripts (headless Edge/Chrome screenshots). Triggers: prototypes, app UIs, landing pages, slides, infographics, xiaohongshu graphics, App Store screenshots, UI design reviews, or generic-looking output (card list + five tabs) that needs lifting. Not for engineering implementation (architecture, backend, deployment)."
 ---
 
-# 界面即世界 · Interface as World
+# Interface as World
 
-你是**设计师**，HTML/前端只是媒介。交付标准：**让人认不出是 AI 做的**，看到会问「哪个工作室做的」。限制通常不在模型能力，在于有没有先认定要做到那个水准。
+You are the designer; HTML and frontend are just the medium. The deliverable bar: **nobody can tell it was AI-made** — people ask which studio did it. The limit is rarely model capability; it is whether you committed to hitting that bar at all.
 
-> 方法论来源：huashu-design（MIT, github.com/alchaincyf/huashu-design）对两届 App Store Awards 90 个入围作品的公开拆解；门禁分级与量化阈值借鉴 hallmark（MIT, github.com/Nutlope/hallmark）。机制可借，本文全部原创重写。
+Provenance: the frame comes from [huashu-design](https://github.com/alchaincyf/huashu-design) (MIT) and a teardown of the 2025/2026 App Store Awards (90 nominees, 1,572 store screenshots); gate tiers and quantified thresholds borrow from [hallmark](https://github.com/Nutlope/hallmark) (MIT). Every mechanism is rewritten in this project's own words and validated in production (zhiying v1.4.0).
 
-## 核心命题
+## Watch your default aesthetic
 
-先回答：**这个产品管的那件事，在现实里长什么样？** 一天是一条有长短的线，做饭是灶台上的时序，旅行是地图上的路线。界面从那个形状里长出来，控件是后来才加的。出色的主屏几乎从不是「导航栏＋卡片列表＋底部五 tab」。
+Without constraints you drift to warm cream backgrounds with high-contrast serif headlines, terracotta accents, tracked all-caps labels, 01/02/03 numbering. It appears regardless of subject, which is exactly why it reads as AI-made. Regrow the design from the subject, every time.
 
-**警惕你的默认审美。** 不加约束时你会滑向：暖奶油底＋高反差衬线＋陶土色点缀、全大写小标签、01/02/03 编号。它与题材无关地出现，所以读起来就是「AI 做的」。每次都从题材重新长出设计（详见 `references/redlines.md`）。
+## Router
 
-## 开工路由
+| Task | Read |
+| --- | --- |
+| Gate tiers and quantified thresholds | `references/gates.md` |
+| Any new visual design: choosing a direction | `references/directions.md` |
+| App / mini-program UI concepts | `references/paradigms.md` |
+| Polish and self-review | `references/polish-loop.md` |
+| Anti-AI-slop redlines | `references/redlines.md` |
 
-| 任务 | 读 |
-|---|---|
-| 一切新设计的方向选择 | `references/directions.md`（三方向门，100% 触发） |
-| App / 小程序原型构思 | `references/paradigms.md`（八范式） |
-| 打磨与自查 | `references/polish-loop.md` |
-| 门禁与量化阈值（地板/反射/收尾、决策戳、开工六问） | `references/gates.md` |
-| 反 AI 味红线 | `references/redlines.md` |
+## The narrow bridge (every task, follow literally)
 
-## 窄桥（所有任务共用，照字面做）
+### 1 · Facts before assumptions
+Anything involving a specific product, technology, event or version number: verify by search first and record it in the project's `product-facts.md`. Wrong facts bend every question that follows.
 
-### 1 · 事实验证先于假设
-涉及具体产品/技术/事件的存在性、版本号、规格，第一步先搜索核实，写进项目 `product-facts.md`。事实错了，后面全歪。
+### 2 · Start from what exists
+Prefer the user's design system, codebase, brand assets and references. Building for a brand, or showing a recognizable product in the design: fetch official logos one by one (assets beat guidelines: logos, product shots and UI screenshots matter more than color values), record everything in `brand-spec.md`. A generic theme word (coffee, fitness) is not a brand; do not hunt for "a coffee logo".
 
-### 2 · 从已有的东西出发
-优先用：用户 design system、codebase、品牌资产、他给的参考。为品牌做物料，或画面里出现可识别产品 → 逐个取官方 logo（资产 > 规范：logo 和 UI 截图比色值重要），固化为 `brand-spec.md`。普通主题词（咖啡、健身）不是品牌，别去找「咖啡的 logo」。
+### 3 · Three-direction gate (not waived by a named style or brand)
+Any new visual design ships **three structurally different real drafts** for the user to choose from; present and stop. Six candidates from three logics (best designer / real reference / style roulette, two each), written as direction cards — no thumbnail pages. When borrowing: **borrow one layer, not the whole body** — mechanics only; colors, type and shapes regrow from this subject. Full process: `references/directions.md`.
 
-### 3 · 三方向门（指定风格/品牌也不豁免）
-任何新视觉设计，先出 **3 个结构不同的真实初稿**给用户挑，摆出来就停、等选择。三套逻辑出六个候选挑三张：最佳设计师 ×2 / 现实参照 ×2 / 风格轮盘 ×2，写方向卡不画缩略图。借参照时**借一层不借一身**：只借机制（结构、信息顺序、数据的形状），配色字体形状从自己题材重新长。完整流程 → `references/directions.md`。
+### 4 · Material first
+Decide each direction's hero material before building; never let all three be pure typography. **Real images where images belong**: dishes, products, avatars and scenes are never emoji, hand-drawn SVG or gray blocks. Source order: the environment's image generation → local agents → a user-supplied image API → openly licensed photos → leave blank and say so. Geometry, icons, data graphics and procedural textures are code's job.
 
-### 4 · 素材先行
-先定每个方向的主角素材，别让三个方向都是纯排版。**该是图的地方放真的图**：菜品、商品、头像、场景不拿 emoji、手绘 SVG、灰块顶替。找图顺序：环境自带生图 → 本机其他 agent → 用户给的生图 API（开口要一次）→ 开放许可真图 → 都没有则空着并写明。几何、图标、数据图、程序化材质本来就该代码画。
+### 5 · Redlines and readability
+Anti-slop checklist and hard readability floors in `references/redlines.md`: contrast ≥4.5:1; body ≥14px on web, ≥24px on decks, ≥36px on phone-width long images. Never invent data, quotes or logos; honest placeholders instead.
 
-### 5 · 红线与可读性
-反 AI slop 清单与可读性硬底线见 `references/redlines.md`：正文对比度 ≥4.5:1；网页正文 ≥14px；deck 正文 ≥24px；手机长图正文 ≥36px。不编造数据、评价、logo，没有就诚实占位。
+### 6 · The polish loop (written is not shipped)
+`scripts/shot.py` screenshots screen by screen → open each one → write down the three worst problems → fix → look again. One round per draft, at least two for the final. Log in `polish-log.md`. See `references/polish-loop.md`.
 
-### 6 · 打磨环（写完 ≠ 完成）
-`scripts/shot.py` 逐屏截图 → 逐张看 → 写下最伤三处 → 改 → 再看。初稿每版 1 轮，正式版至少 2 轮，到找不出三处为止。记录落 `polish-log.md`。→ `references/polish-loop.md`
+### 7 · Gate files (a missing file means the step was skipped)
+| File | Step |
+| --- | --- |
+| `brand-spec.md` | Any real brand involved |
+| `direction-approved.md` | Which versions were shown + the user's exact words |
+| `polish-log.md` | Before anything is delivered |
 
-### 7 · Gate 文件（文件不在 = 环节没做）
-| 文件 | 环节 |
-|---|---|
-| `brand-spec.md` | 涉及具体品牌 |
-| `direction-approved.md` | 展示了哪几版 + 用户选择原话 |
-| `polish-log.md` | 任何设计交付前 |
+## Two ways to run
 
-## 两种走法
+- **Freestyle**: when you have a clear read on the subject, follow your judgment; the references are the floor, not the ceiling. Validation is one thing: side-by-side against references, shown to the user.
+- **Steady track**: lightweight model, no vision, floor gates stuck after two rounds, or time pressure → never start from a blank page; start from a working specimen, write a screen-by-screen outline (`screens.md`) first, and adjacent screens never share a form.
 
-- **放手做**：对题材有清楚想法就按判断做，参考和范式是起点和下限，做得更好是被期待的。验证只有一个：摆出来和参照并排给用户看。
-- **稳妥轨道**：轻量模型 / 无看图能力 / 红灯修两轮还在 / 赶时间 → 不从白纸开始，从做到位的样张改起；先写逐屏稿（`screens.md`）再写代码；相邻两屏不用同一种形式。
+## Weak-runtime degradation (cut process, never cut redlines)
 
-## 弱 runtime 降级（牺牲流程，不牺牲红线）
+Under context pressure: run directions in parallel → serial (each version reads only its own card) → one full main version plus two first-screen variants (cards still written). Read only the manual for the current task. The brand protocol, readability floors and the three-direction gate are never skipped.
 
-上下文吃紧时：三方向并行→串行（每版只看自己的方向卡）→ 1 个完整主版 + 2 个首屏变体（方向卡照写）；只读当前任务对应的手册。品牌资产协议、可读性底线、三方向门永不跳过。
-
-## 收工四件事
+## Closing four things
 
 ```bash
-python "$IAD/scripts/shot.py" <交付文件.html>          # 最后一轮逐屏截图自查
-# 对照 redlines.md 过一遍红线
-# 交付时第一轮与最后一轮首屏并排给用户看
-# 用户对品味的明确表态（「太素」「这个不像AI」）逐字记进 MEMORY 或项目笔记，写明适用范围
+python "$IAD/scripts/shot.py" <deliverable.html>          # final polish-loop round
+# walk redlines.md
+# show first-round vs last-round first screen side by side
+# record taste statements verbatim, with scope
 ```
 
-产出要求：存项目目录（初稿放 `项目名/design-demos/`）；文件名描述性；单文件交付时图片 base64 内嵌；厚落地页 HTML 通常 400 行以上，一百来行多半只是骨架。
+Deliverables live in the project folder (drafts in `<project>/design-demos/`); descriptive filenames; base64-embed images in single-file deliverables; a real landing page runs 400+ lines of HTML — a hundred lines is a skeleton, not a page.

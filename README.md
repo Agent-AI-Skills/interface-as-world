@@ -1,92 +1,97 @@
-# 界面即世界
+# Interface as World
 
-让 AI 做个页面，它给你导航栏、卡片列表、五个 tab，再配一套紫蓝渐变。每张卡片一个彩色图标，空态写着「暂无数据」。看一眼就知道是 AI 做的，不是因为它丑，是因为它和你的产品毫无关系，套在哪个项目上都成立。
+A skill that makes an agent's UI look designed, not generated. AgentSkills format — Claude Code, OpenClaw and friends can all load it; scripts run on the Python standard library only. MIT.
 
-这个 skill 只教一句话：动手之前先回答，这个产品管的那件事，在现实里长什么样？
+**English** | [中文](./README.zh-CN.md)
 
-一天是一条有长短的线，做饭是灶台上前后有序的几口锅，旅行是地图上走过的路线。界面从那个形状里长出来，控件是后来才加的。
+## AI-made pages, recognizable at a glance
 
-这句话不是品味主张。把 2025、2026 两届 App Store Awards 的入围作品全部拉出来，90 个 App、1572 张商店截图逐张看下来，做得出色的主屏几乎从不是列表。规律和反模式清单都写进了 skill：装上之后，Agent 出任何界面之前会先摆三个结构不同的方向让你挑，交付之前会逐屏截图挑自己的毛病。
+Ask AI for a page and you get a navbar, a card list and five tabs, plus a purple-blue gradient. Every card gets a colored icon, and empty states read "No data". You can tell it is AI-made at a glance — not because it is ugly, but because it has nothing to do with your product; it would fit any project.
 
-给 Claude Code、OpenClaw 等 AgentSkills 兼容 agent 用，脚本只用 Python 标准库，MIT 协议。
+This skill teaches one sentence: before building, answer — what does the thing this product manages look like in the real world?
 
-## 改造前后
+A day is a line with length; cooking is a few pots ordered on a stove; travel is a route walked on a map. The interface grows out of that shape; controls come later.
 
-zhiying（视频知识库）V1.4.0 真实发布版本，同一道「任务台」需求：
+That sentence is not a taste claim. Pull all nominees from the 2025 and 2026 App Store Awards — 90 apps, 1,572 store screenshots reviewed one by one — and the home screens that work are almost never lists. The pattern, and the anti-pattern checklist, ship inside the skill: once installed, the agent presents three structurally different directions before drawing anything, and screenshots its own work screen by screen to nitpick it before delivery.
 
-| 改造前 | 改造后 |
-|---|---|
+## Before and after
+
+zhiying (a video knowledge base) v1.4.0, a real released build, same "task console" brief:
+
+| Before | After |
+| --- | --- |
 | ![before](docs/images/before.png) | ![after](docs/images/after.png) |
 
-改了三处。主题色从产品的印章 logo 里采，蓝换成朱砂红，颜色从此有出处。空态从一行灰字换成管道时间线，第一次打开就知道提交链接之后会发生什么。统计卡去掉彩色边框，0 不再用颜色喊叫，运行中的任务才许用红。
+Three things changed. The theme color is sampled from the product's seal logo — blue became cinnabar red, so every color now has a provenance. The empty state went from one gray line to a pipeline timeline, so a first-time visitor knows what happens after submitting a link. The stat cards dropped their colored frames — zero no longer shouts in color; red is reserved for what is running.
 
-运行中状态：
+Running state:
 
 ![running](docs/images/running-state.png)
 
-完整四轮打磨记录在 [zhiying v1.4.0 发布批次](https://github.com/zhiying-platform/zhiying/releases/tag/v1.4.0)。
+The full four-round polish record is in the [zhiying v1.4.0 release](https://github.com/zhiying-platform/zhiying/releases/tag/v1.4.0).
 
-## 工作流
+## Workflow
 
 ```
-1. 问现实形状     这件事在物理世界是什么形态？（找不到就先问用户）
-2. 三方向先行     最佳设计师 / 现实参照 / 风格轮盘 ×2 → 六候选方向卡 → 三版真实初稿，摆出来就停
-3. 借一层不借一身 参考拆三层：问题(不可借) / 机制(可借) / 表达(必须从自己题材重新长)
-4. 该是图放真图   禁 emoji/手绘SVG/灰块顶替；生图来源按环境降级链
-5. 打磨环         逐屏截图 → 写下最伤三处 → 改 → 再看，初稿 1 轮、正式版 2+ 轮
-6. 门禁自检       地板(不可豁免) / 反射(可豁免须留痕) / 收尾(不阻塞) 三级判定，
-                  CSS 首行写决策戳；量化阈值见 references/gates.md
+1. Real-world shape    What does this product's subject look like physically? (Ask the user if unclear)
+2. Three directions    Best designer / real reference / style roulette ×2 → six cards → three real drafts; present and stop
+3. Borrow one layer    Split references into problem (never) / mechanics (yes) / expression (regrow from subject)
+4. Real images         No emoji / hand-drawn SVG / gray blocks standing in for photos; image sources by fallback chain
+5. Polish loop         Per-screen screenshots → three worst problems → fix → look again; 1 round drafts, 2+ final
+6. Gate check          floor (never waivable) / reflex (waivable on record) / finish (never blocks); CSS decision stamp
 ```
 
-详细手册：[三方向门](references/directions.md) · [八范式](references/paradigms.md) · [打磨环](references/polish-loop.md) · [门禁与量化阈值](references/gates.md) · [反 AI 味红线](references/redlines.md)。
+Detailed manuals: [Three directions](references/directions.md) · [Eight paradigms](references/paradigms.md) · [Polish loop](references/polish-loop.md) · [Gates & thresholds](references/gates.md) · [Redlines](references/redlines.md).
 
-## 安装
+## Install
 
 ```bash
 git clone https://github.com/Agent-AI-Skills/interface-as-world.git ~/.agents/skills/interface-as-world
 ```
 
-或者 `npx skills add Agent-AI-Skills/interface-as-world`。
+Or `npx skills add Agent-AI-Skills/interface-as-world`.
 
-Claude Code 想和 OpenClaw 共用一份：
+To share one copy between Claude Code and OpenClaw:
 
 ```bash
 mklink /J "%USERPROFILE%\.claude\skills\interface-as-world" "%USERPROFILE%\.agents\skills\interface-as-world"
 ```
 
-没有依赖要装。两个脚本只用 Python 标准库。
+Nothing to install. Two scripts, Python standard library only.
 
-## 两个脚本
+## The two scripts
 
-**shot.py**：打磨环的逐屏截图。Chrome/Edge 157 之后 `--screenshot` 旗标和 `--remote-debugging-pipe` 都静默失效（实测无报错无输出），这个脚本走 TCP 调试端口加裸 WebSocket，纯标准库。顺带避了「`--user-data-dir` 用相对路径会让无头浏览器启动即死」的坑。
+**shot.py**: per-screen screenshots for the polish loop. After Chrome/Edge 157 the `--screenshot` one-shot flag and `--remote-debugging-pipe` both fail silently (tested: exit 0, no output, no file), so this script speaks CDP over a TCP debugging port with a hand-rolled WebSocket — pure standard library. It also dodges the "a relative `--user-data-dir` makes headless browsers die at launch" trap.
 
-**ledger.py**：外观账本。记下每个项目交付过的样子，下次开工前查重，防止三个方向挤在同一家族。用户的品味表态逐字记，标清适用范围。
+**ledger.py**: the appearance ledger. Records the look families each project shipped, checks new builds against recent entries so three drafts never squeeze into one family, and records the user's taste statements verbatim with their scope.
 
-## 八范式
+## Eight paradigms
 
-| # | 范式 | 一句话 |
-|---|---|---|
-| 01 | 界面即世界 | 整屏是一个场景或实物，功能是场景里的东西 |
-| 02 | 签名物件 | 全 App 一个自造控件，截图一看就认得，做到 120% |
-| 03 | 时间有形状 | 一天、一周、一段旅程是有起伏的图形，不是列表 |
-| 04 | 一套语义色 | 颜色只回答一个问题，同一个颜色到哪都是同一个意思 |
-| 05 | 内容当主角 | 拿掉所有界面元素只剩内容，这一屏还成立吗 |
-| 06 | AI 落在物上 | 智能结果出现在用户本来就要看的东西上，不另开对话框 |
-| 07 | 角色承载状态 | 用角色的样子表达状态，数字退后 |
-| 08 | 可达性定形式 | 先为最吃力的用户做，版式就定了，所有人都更好用 |
+| # | Paradigm | One sentence |
+| --- | --- | --- |
+| 01 | Interface as world | The whole screen is a scene or object; features live inside it |
+| 02 | Signature object | One self-invented control, recognizable from a screenshot, at 120% |
+| 03 | Time has shape | A day, a week, a journey is a graphic with rhythm, not a list |
+| 04 | One semantic color | Color answers one question; the same color means the same thing everywhere |
+| 05 | Content as protagonist | Remove every UI element; if the screen still works, build from there |
+| 06 | AI on the object | Intelligence lands on what the user was already looking at, not in a dialog |
+| 07 | Character carries state | A character's face expresses state; numbers step back |
+| 08 | Accessibility sets form | Design for the most strained user first; everyone benefits |
 
-App 界面总结的，搬到网页同样成立。
+Summarized from app UIs; it holds on the web too.
 
-## 来源
+## Provenance
 
-范式与打磨环的思路参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）；三级门禁与量化阈值借鉴 [hallmark](https://github.com/Nutlope/hallmark)（MIT）。机制在本项目的工程实战中独立重写与验证。huashu-design 管怎么造（样张库、导出链），hallmark 管怎么查（渲染门禁），这个 skill 管怎么想，三者可以同时装。
+The methodology draws on two public sources: [huashu-design](https://github.com/alchaincyf/huashu-design) (MIT) for the frame, and [hallmark](https://github.com/Nutlope/hallmark) (MIT) for gate tiers and quantified thresholds — plus the 90-app teardown that produced the paradigms. Every mechanism is rewritten in this project's own words and validated in production. It handles how to make (specimens, export chains); this skill handles how to think; install both.
 
-## 适合 / 不适合
+Where this differs: no playwright required (33 scripts there, 2 stdlib-only here), several tested Windows headless pitfalls documented, plus the appearance ledger and the anti-pattern checklist.
 
-适合：App 原型、落地页、Dashboard、PPT、信息图、小红书图文、App Store 宣传图。
+## Fits / does not fit
 
-不适合：替你搭组件架构、接后端、写业务逻辑。设计方法用到生产级界面上照常成立，但工程实现是另一门手艺。
+Fits: app prototypes, landing pages, dashboards, decks, infographics, xiaohongshu graphics, App Store screenshots — and UI design work on production web apps.
+
+Does not: component architecture, wiring backends, business logic. Design method carries over to production UIs just fine; engineering is a different craft.
 
 ## License
 
-MIT。
+MIT.
