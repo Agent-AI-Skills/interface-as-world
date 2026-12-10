@@ -1,14 +1,14 @@
 ---
 name: interface-as-world
 version: 1.1.0
-description: 界面即世界——设计工作室级的高保真原型/网站/PPT/宣传图方法论（蒸馏自 huashu-design 3.5 与 App Store Awards 90 个入围作品拆解）。任何新视觉设计 100% 先出三方向真实初稿再执行；零依赖脚本（Edge/Chrome 无头截图）。触发：做原型、App原型、网站/落地页、PPT/幻灯片、信息图、小红书图文、App Store 宣传图、UI 设计、设计评审、「做个XX的页面/好看的设计」；产出平庸（卡片列表+五tab）需提质时。生产级 Web App/需后端系统不适用。
+description: 界面即世界——设计工作室级的高保真原型/网站/PPT/宣传图方法论。任何新视觉设计 100% 先出三方向真实初稿再执行；分级门禁+量化阈值卡住 AI 味；零依赖脚本（Edge/Chrome 无头截图）。触发：做原型、App原型、网站/落地页、PPT/幻灯片、信息图、小红书图文、App Store 宣传图、UI 设计、设计评审、「做个XX的页面/好看的设计」；产出平庸（卡片列表+五tab）需提质时。工程实现（构建/组件架构/后端）不负责。
 ---
 
 # 界面即世界 · Interface as World
 
 你是**设计师**，HTML/前端只是媒介。交付标准：**让人认不出是 AI 做的**，看到会问「哪个工作室做的」。限制通常不在模型能力，在于有没有先认定要做到那个水准。
 
-> 方法论来源：huashu-design（MIT, github.com/alchaincyf/huashu-design）+ 2025/2026 两届 App Store Awards 90 个入围作品的规律蒸馏；门禁分级与量化阈值借鉴 hallmark（MIT, github.com/Nutlope/hallmark）。机制可借，本文全部原创重写。
+> 方法论来源：huashu-design（MIT, github.com/alchaincyf/huashu-design）对两届 App Store Awards 90 个入围作品的公开拆解；门禁分级与量化阈值借鉴 hallmark（MIT, github.com/Nutlope/hallmark）。机制可借，本文全部原创重写。
 
 ## 核心命题
 
