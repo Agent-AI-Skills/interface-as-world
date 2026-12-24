@@ -33,6 +33,8 @@ The full four-round polish record is in the [zhiying v1.4.0 release](https://git
 ## Workflow
 
 ```
+0. Mode & brief        Pick the surface mode (persuade / operate / read / experience) to set ambition;
+                        existing deliverable → one improvement verb, gate files read first
 1. Real-world shape    What does this product's subject look like physically? (Ask the user if unclear)
 2. Three directions    Best designer / real reference / style roulette ×2 → six cards → three real drafts; present and stop
 3. Borrow one layer    Split references into problem (never) / mechanics (yes) / expression (regrow from subject)
@@ -82,7 +84,7 @@ Summarized from app UIs; it holds on the web too.
 
 ## Provenance
 
-The methodology draws on two public sources: [huashu-design](https://github.com/alchaincyf/huashu-design) (MIT) for the frame, and [hallmark](https://github.com/Nutlope/hallmark) (MIT) for gate tiers and quantified thresholds — plus the 90-app teardown that produced the paradigms. Every mechanism is rewritten in this project's own words and validated in production. It handles how to make (specimens, export chains); this skill handles how to think; install both.
+The methodology draws on public sources: [huashu-design](https://github.com/alchaincyf/huashu-design) (MIT) for the frame, [hallmark](https://github.com/Nutlope/hallmark) (MIT) for gate tiers and quantified thresholds, [impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) for surface modes, the brief-wins principle, refinement-vs-redesign and improvement verbs — plus the 90-app teardown that produced the paradigms, and the project-binding behavior for repeat turns, modeled on [open-design-skill](https://github.com/sugarforever/open-design-skill). Every mechanism is rewritten in this project's own words and validated in production. huashu-design handles how to make (specimens, export chains); hallmark handles how to check (render gates); impeccable handles the review vocabulary; this skill handles how to think; install them together.
 
 Where this differs: no playwright required (33 scripts there, 2 stdlib-only here), several tested Windows headless pitfalls documented, plus the appearance ledger and the anti-pattern checklist.
 

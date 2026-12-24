@@ -2,6 +2,19 @@
 
 The first version is only a draft. The gap between sitting back down to look, spotting what is wrong, fixing it, and looking again — versus shipping what you just wrote — is one quality tier, for the same model.
 
+## Improvement verbs (existing deliverables)
+
+For work that already exists (router: SKILL.md, "Improving existing work"). One verb per pass, and every verb ends in the same loop: screenshot → three worst problems → fix → look again.
+
+- **critique** — the eight questions below, plus the fresh-context review when available. The reviewer returns a verdict (rebuild / fix / ship) and, when scoring, a 1–5 grade on the weak axes from gates.md's six pre-build questions. You execute the fixes; you do not argue with the rubric.
+- **audit** — walk `gates.md` and `redlines.md` item by item against the rendered screenshots. The output is a waiver list with named gates, not opinions.
+- **bolder** — amplify what the design already owns (the signature object, the one boldest move from its direction card) to 120%; add one new bold move only if the brief has room. Boldness lands in structure and scale, not decoration.
+- **quieter** — delete template decoration first (redlines #5), then one layer of color or weight per pass; stop while hierarchy still survives the squint test.
+- **distill** — remove elements until the information gets clearer, not the page thinner; every deletion states what got clearer.
+- **clarify** — copy only: what the product does, in its own nouns, against the copy blacklist. No layout changes in the same pass.
+
+Refinement preserves; redesign replaces (SKILL.md). A verb that would swap out the incumbent identity is a redesign — say so and get consent first.
+
 ## How to look
 
 ```bash

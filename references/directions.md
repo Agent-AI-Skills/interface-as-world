@@ -1,6 +1,6 @@
 # Three directions: three good designs, not three skins
 
-Any new visual design ships three **structurally different** real drafts for the user to choose from. 100% trigger rate; a named style or brand does not waive it. Present and stop, waiting for the choice. The choice is recorded in `direction-approved.md` (versions shown, screenshot paths, the user's exact words).
+Any new visual design ships three **structurally different** real drafts for the user to choose from. 100% trigger rate; a named style or brand does not waive it. Present and stop, waiting for the choice. The choice is recorded in `direction-approved.md` (versions shown, screenshot paths, the user's exact words) — that file is also the project binding (SKILL.md, "Subsequent turns"): iterations inside the chosen direction reuse the frozen spec and never re-open Phase 1.
 
 Exemptions (must be recorded with the user's words or a reason): the user explicitly skips it this session; iterations on a direction already chosen in the same project; purely mechanical operations (PDF conversion, copy edits, bug fixes).
 

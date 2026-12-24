@@ -1,7 +1,7 @@
 ---
 name: interface-as-world
-version: 1.2.0
-description: "Studio-grade UI design methodology for high-fidelity prototypes, websites, decks and promo graphics. Any new visual design starts with three structurally different real drafts before execution; tiered gates and quantified thresholds keep AI slop out; zero-dependency scripts (headless Edge/Chrome screenshots). Triggers: prototypes, app UIs, landing pages, slides, infographics, xiaohongshu graphics, App Store screenshots, UI design reviews, or generic-looking output (card list + five tabs) that needs lifting. Not for engineering implementation (architecture, backend, deployment)."
+version: 1.3.0
+description: "Studio-grade UI design methodology for high-fidelity prototypes, websites, decks and promo graphics. Any new visual design starts with three structurally different real drafts before execution; tiered gates and quantified thresholds keep AI slop out; zero-dependency scripts (headless Edge/Chrome screenshots). Triggers: prototypes, app UIs, landing pages, slides, infographics, xiaohongshu graphics, App Store screenshots, UI design reviews, polish requests on an existing page (too plain, too loud, too busy, make it look designed), or generic-looking output (card list + five tabs) that needs lifting. Not for engineering implementation (architecture, backend, deployment)."
 ---
 
 # Interface as World
@@ -21,8 +21,22 @@ Without constraints you drift to warm cream backgrounds with high-contrast serif
 | Gate tiers and quantified thresholds | `references/gates.md` |
 | Any new visual design: choosing a direction | `references/directions.md` |
 | App / mini-program UI concepts | `references/paradigms.md` |
+| Improving or reviewing an existing deliverable | `references/polish-loop.md` (improvement verbs) |
 | Polish and self-review | `references/polish-loop.md` |
 | Anti-AI-slop redlines | `references/redlines.md` |
+
+## Surface modes
+
+Before designing, pick the mode from the **surface** (not the product); it sets how much ambition is right and when familiar patterns earn their place.
+
+- **Persuade** — the visitor decides and acts (landing pages, promo graphics, App Store shots): bold, distinct, a point of view; ship real imagery.
+- **Operate** — the visitor completes a task (app prototypes, dashboards, tools): scanability, consistency, the real usage scene lead; a pattern the visitor already knows, done well, beats a novel one done nervously.
+- **Read** — the visitor understands something (decks, infographics): structure for comprehension first; decoration only where it carries meaning.
+- **Experience** — the visitor is inside the work (posters, xiaohongshu graphics, hero pieces): the artifact leads; chrome recedes.
+
+Slop warnings relax on Operate and Read — adding options, not bans, still holds. Redlines and readability floors never relax in any mode.
+
+## Watch your default aesthetic
 
 ## The narrow bridge (every task, follow literally)
 
@@ -50,6 +64,33 @@ Anti-slop checklist and hard readability floors in `references/redlines.md`: con
 | `brand-spec.md` | Any real brand involved |
 | `direction-approved.md` | Which versions were shown + the user's exact words |
 | `polish-log.md` | Before anything is delivered |
+
+## Improving existing work
+
+Verb first, then read the playbook. One verb per pass; a pass is one polish-loop round with the verb as the lens. Full verb definitions: `references/polish-loop.md`.
+
+| The ask | Verb |
+| --- | --- |
+| "review / critique this" | critique |
+| "make it better / less AI" | audit |
+| "too plain / too safe" | bolder |
+| "too loud / too busy" | quieter |
+| "too complex / too much" | distill |
+| copy sounds off | clarify |
+
+Rules for existing work:
+
+- **Refinement preserves; redesign replaces.** Refinement keeps the incumbent identity, behavior, copy and everything outside scope; ask before replacing factual copy or adding claims. Redesign keeps product truth and function but treats the old look as evidence and anti-reference — never split the difference into polish on a discarded look. A missing spec file does not make a project greenfield.
+- **The brief wins.** An aesthetic the user pinned (era, material, font, palette, brand) is not slop, even when it trips a look-family warning; waive the reflex gates with the stamp and name the brief. Authority order: `references/gates.md`.
+- **Craft floor.** Read `references/gates.md` immediately before any UI edit, including one-line refinements; skip it only for planning-only work.
+
+## Subsequent turns in the same project
+
+The gate files double as the project's binding — read them before doing anything in a project that has them:
+
+- `direction-approved.md` holds the chosen direction, the frozen spec and the user's exact words; `brand-spec.md` holds tokens and assets; `polish-log.md` holds the loop history.
+- Do not re-open the clarify round; the frozen spec still governs. Do not re-run the three-direction gate for iterations inside the chosen direction. New directions only when the user asks for a re-pick; mixed choices ("A's layout + C's colors") are honored and recorded.
+- Do not change the frozen spec mid-project unless the user asks; if they do, record the change in `direction-approved.md`.
 
 ## Two ways to run
 

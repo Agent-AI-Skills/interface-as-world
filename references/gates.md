@@ -10,6 +10,15 @@ Every gate carries a tier, which decides how much you can argue with it:
 
 Checked by: **M** static (readable from code), **R** rendered (`scripts/shot.py` screenshots, then judge), **J** subjective (the polish loop's eight questions).
 
+**Craft floor:** read this file immediately before any UI edit, including one-line refinements; skip it only for planning-only work.
+
+## Authority order (when rules conflict)
+
+1. **The user's brief** — pinned aesthetics, era, material, font, palette, brand win over every house rule; waive reflex gates with the stamp and name the brief.
+2. **`brand-spec.md`** — real brand tokens beat this skill's defaults (sampled colors, suggested pairings).
+3. **House rules** — the reflex list, look-family warnings, quantified thresholds.
+4. **Floor gates and readability floors** — nothing above waives these: honesty, contrast, focus-visible, reduced motion.
+
 ## Floor list (hit one, rework)
 
 1. Every color and font goes through `:root` tokens. No literal color values or `font-family` outside the token block.
