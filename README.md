@@ -71,6 +71,8 @@ Nothing to install. Three scripts, Python standard library only.
 
 **tests/triggers.md**: a routing regression set for the frontmatter `description` — walk it before and after any description edit so routing never silently drifts.
 
+**tests/comparison-prompts.md**: a quality regression harness — same frozen brief run with and without the skill, cases filled from real runs, so gate and redline edits can be judged by output delta instead of vibes.
+
 ## Eight paradigms
 
 | # | Paradigm | One sentence |

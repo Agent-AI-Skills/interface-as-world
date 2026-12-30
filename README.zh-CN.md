@@ -71,6 +71,8 @@ mklink /J "%USERPROFILE%\.claude\skills\interface-as-world" "%USERPROFILE%\.agen
 
 **tests/triggers.md**：frontmatter `description` 的路由回归集——改动 description 前后各走一遍，防止路由悄悄劣化。
 
+**tests/comparison-prompts.md**：质量回归集——同一段冻结的 brief 装与不装各跑一遍，用例从真实项目里填，让门禁与红线的改动用产出差异来评判，而不是凭感觉。
+
 ## 八范式
 
 | # | 范式 | 一句话 |
