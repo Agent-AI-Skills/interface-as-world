@@ -1,7 +1,7 @@
 ---
 name: interface-as-world
-version: 1.3.0
-description: "Studio-grade UI design methodology for high-fidelity prototypes, websites, decks and promo graphics. Any new visual design starts with three structurally different real drafts before execution; tiered gates and quantified thresholds keep AI slop out; zero-dependency scripts (headless Edge/Chrome screenshots). Triggers: prototypes, app UIs, landing pages, slides, infographics, xiaohongshu graphics, App Store screenshots, UI design reviews, polish requests on an existing page (too plain, too loud, too busy, make it look designed), or generic-looking output (card list + five tabs) that needs lifting. Not for engineering implementation (architecture, backend, deployment)."
+version: 1.4.0
+description: "Studio-grade UI design methodology for high-fidelity prototypes, websites, decks and promo graphics. Any new visual design starts with three structurally different real drafts before execution; tiered gates and quantified thresholds keep AI slop out; zero-dependency scripts (headless Edge/Chrome screenshots). Triggers: prototypes, app UIs, landing pages, slides, infographics, xiaohongshu graphics, App Store screenshots, UI design reviews, polish requests on an existing page (too plain, too loud, too busy, make it look designed), or generic-looking output (card list + five tabs) that needs lifting. Not for engineering implementation (architecture, backend, deployment) or purely mechanical edits (specified bug fixes, dictated copy swaps, format conversion)."
 ---
 
 # Interface as World
@@ -36,9 +36,10 @@ Before designing, pick the mode from the **surface** (not the product); it sets 
 
 Slop warnings relax on Operate and Read — adding options, not bans, still holds. Redlines and readability floors never relax in any mode.
 
-## Watch your default aesthetic
-
 ## The narrow bridge (every task, follow literally)
+
+### 0 · Clarify before building
+New visual designs run the Phase 1 question round from `references/directions.md` first: at most 3 questions (audience / core message / emotional register / output format), asked all at once, plus all reference material. No answer → proceed on marked assumptions, do not wait. Improving existing work skips this step — the verb mapping in "Improving existing work" is its clarify.
 
 ### 1 · Facts before assumptions
 Anything involving a specific product, technology, event or version number: verify by search first and record it in the project's `product-facts.md`. Wrong facts bend every question that follows.
@@ -104,6 +105,7 @@ Under context pressure: run directions in parallel → serial (each version read
 ## Closing four things
 
 ```bash
+python "$IAD/scripts/gatecheck.py" <project> --new-design # gate files exist; a missing file means a step was skipped
 python "$IAD/scripts/shot.py" <deliverable.html>          # final polish-loop round
 # walk redlines.md
 # show first-round vs last-round first screen side by side

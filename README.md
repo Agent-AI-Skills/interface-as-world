@@ -59,13 +59,17 @@ To share one copy between Claude Code and OpenClaw:
 mklink /J "%USERPROFILE%\.claude\skills\interface-as-world" "%USERPROFILE%\.agents\skills\interface-as-world"
 ```
 
-Nothing to install. Two scripts, Python standard library only.
+Nothing to install. Three scripts, Python standard library only.
 
-## The two scripts
+## The three scripts
 
 **shot.py**: per-screen screenshots for the polish loop. After Chrome/Edge 157 the `--screenshot` one-shot flag and `--remote-debugging-pipe` both fail silently (tested: exit 0, no output, no file), so this script speaks CDP over a TCP debugging port with a hand-rolled WebSocket — pure standard library. It also dodges the "a relative `--user-data-dir` makes headless browsers die at launch" trap.
 
 **ledger.py**: the appearance ledger. Records the look families each project shipped, checks new builds against recent entries so three drafts never squeeze into one family, and records the user's taste statements verbatim with their scope.
+
+**gatecheck.py**: the gate-file completeness check. A missing gate file means a step was skipped; this script makes that check mechanical at delivery time (`python gatecheck.py <project> --new-design`) instead of trusting the executor's memory.
+
+**tests/triggers.md**: a routing regression set for the frontmatter `description` — walk it before and after any description edit so routing never silently drifts.
 
 ## Eight paradigms
 

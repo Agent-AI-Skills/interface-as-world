@@ -59,13 +59,17 @@ Claude Code 想和 OpenClaw 共用一份：
 mklink /J "%USERPROFILE%\.claude\skills\interface-as-world" "%USERPROFILE%\.agents\skills\interface-as-world"
 ```
 
-没有依赖要装。两个脚本只用 Python 标准库。
+没有依赖要装。三个脚本只用 Python 标准库。
 
-## 两个脚本
+## 三个脚本
 
 **shot.py**：打磨环的逐屏截图。Chrome/Edge 157 之后 `--screenshot` 旗标和 `--remote-debugging-pipe` 都静默失效（实测无报错无输出），这个脚本走 TCP 调试端口加裸 WebSocket，纯标准库。顺带避了「`--user-data-dir` 用相对路径会让无头浏览器启动即死」的坑。
 
 **ledger.py**：外观账本。记下每个项目交付过的样子，下次开工前查重，防止三个方向挤在同一家族。用户的品味表态逐字记，标清适用范围。
+
+**gatecheck.py**：门禁文件齐备性检查。「缺门禁文件 = 某步被跳过」，这个脚本让该检查在交付时机械化（`python gatecheck.py <project> --new-design`），不靠执行者自觉。
+
+**tests/triggers.md**：frontmatter `description` 的路由回归集——改动 description 前后各走一遍，防止路由悄悄劣化。
 
 ## 八范式
 

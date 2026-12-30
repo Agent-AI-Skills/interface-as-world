@@ -68,3 +68,21 @@ Verification is spend, not free: one batched inspection + one fix batch, at most
 ## No vision available
 
 A runtime that cannot read screenshots cannot truly polish — but do not skip: run the script for facts, walk `redlines.md` item by item, and say honestly "this version had no visual polish" with the screenshot paths.
+
+## polish-log.md template
+
+One block per round, appended in order; the round number and stage make the loop history auditable (gatecheck.py checks the file exists and warns if no round is ever named):
+
+````markdown
+# polish-log · <project>
+
+## round <N> · <stage: draft A/B/C / final> · <date>
+- screen <name>: <element> — <what is wrong>
+- screen <name>: <element> — <what is wrong>
+- screen <name>: <element> — <what is wrong>
+- lens this round: <critique / audit / bolder / quieter / distill / clarify / build>
+- fixed: <one line per fix, so the next round can tell which change did what>
+- verdict: <fix again / ship>   (final version: fresh-context reviewer verdict if available)
+````
+
+Every problem names the screen, the element and what is wrong — "looks generic" is not a problem; "hero material missing on screen 2" is.
