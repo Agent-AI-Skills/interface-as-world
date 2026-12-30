@@ -21,6 +21,18 @@ Restate the essential need and the unspoken expectation in your own words, endin
 ### Phase 3 · Freeze the spec
 Write the shared input: what the project is, audience and scene, core message as bullet points, emotional register, **output format and size (identical across all three)**, image needs. It only says "what to communicate", never "what it looks like".
 
+**Emotional register is five dials, not adjectives** (register dials adapt ideas from [OJO Design Skills](https://github.com/touchine-ojo/OJO-Design-Skills), MIT): Energy (quiet ↔ loud), Finish (raw ↔ polished), Density (sparse ↔ dense), Weight (light ↔ heavy), Seriousness (playful ↔ solemn). Set each dial from evidence in the brief — subject, audience, scene, brand voice — never from habit. Quiet/polished is a legitimate outcome when the evidence earns it; so is loud/raw.
+
+Mood words are not register values. When one appears — in the user's brief or your own reasoning — translate it into observable decisions before it enters the spec; a word that cannot be translated is deleted from the rationale:
+
+| Mood word | Translates into |
+| --- | --- |
+| 高级感 / premium | WHICH register? quiet-luxury (high-contrast serif, hairlines, wide section gaps) or machined-industrial (hard 1px dividers, mono labels) — the word alone decides nothing |
+| 精致 / refined | tolerance decisions: optical kerning, 4px-grid alignment, ≤2 shadow levels, ≤3 hues |
+| 克制 / restrained | saturation budget (accent ≤10% of surface), motion amplitude cap, hue count cap |
+| 史诗 / epic | scale: 96–144px display type, full-bleed hero, hard lighting contrast — not a mood |
+| 简洁 / clean | what gets removed and why; "clean" is an outcome, not an instruction |
+
 ### Phase 4 · Six candidates → six direction cards → pick three
 
 Three logics, two candidates each:
@@ -57,6 +69,8 @@ Three logics, two candidates each:
 **No thumbnail pages**: a card must be concrete enough that a reader can picture the screen. A card you cannot picture = the candidate was never thought through; swap the source and rewrite.
 
 **Pick three** (in order): ① good enough on its own; ② skeletons differ, temperaments differ, not one look family; ③ no clash with recent projects; ④ at most one overwrought — and only when the content truly needs it (remove the device: if the information gets clearer, it was excess).
+
+Evidence overrides spread: when the brief locks the register (a rock venue, a funeral service, a toddler game), all three drafts stay inside that register region and differ on structure, color identity and depth — never "balance" the set with one quiet-polished option the evidence does not earn.
 
 When the user names a style: all six candidates are interpretations inside that context. "Apple style" is a context, not a design.
 

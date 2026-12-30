@@ -33,7 +33,7 @@ Checked by: **M** static (readable from code), **R** rendered (`scripts/shot.py`
 
 ## Reflex list (high-frequency; waivers stay on record)
 
-Eyebrow labels and tracked all-caps labels, template punctuation (middle-dot strings, arrows glued to buttons), card inside card, the same hover lift on every card, bounce easing on UI state, hand-drawn browser/OS frames (one frame with real content inside may waive once), mono as costume, one colored word in a heading, every section separated the same way, the AI nav (left wordmark, inline links, right button) built on reflex.
+Eyebrow labels and tracked all-caps labels, template punctuation (middle-dot strings, arrows glued to buttons), card inside card, the same hover lift on every card, bounce easing on UI state, hand-drawn browser/OS frames (one frame with real content inside may waive once), mono as costume, one colored word in a heading, every section separated the same way, the AI nav (left wordmark, inline links, right button) built on reflex, motion with no job — every animation must serve feedback, guidance, continuity or brand identity; decorative motion that answers none of these gets deleted, not retuned.
 
 Full spectrum in `redlines.md`; these are the ones most often missed one second before delivery.
 

@@ -88,7 +88,7 @@ App 界面总结的，搬到网页同样成立。
 
 ## 来源
 
-范式与打磨环的思路参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）；三级门禁与量化阈值借鉴 [hallmark](https://github.com/Nutlope/hallmark)（MIT）；表面模式（Persuade/Operate/Read/Experience）、「brief 优先与权威序」「精修保身份/重设计换世界」与改进动词借鉴 [impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0）；「同项目后续轮次不重复提问」的项目绑定行为参考了 [open-design-skill](https://github.com/sugarforever/open-design-skill)。机制均在本项目的工程实战中按自身范围独立重写与验证。huashu-design 管怎么造（样张库、导出链），hallmark 管怎么查（渲染门禁），impeccable 管评审词汇，这个 skill 管怎么想，四者可以同时装。
+范式与打磨环的思路参考了 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）；三级门禁与量化阈值借鉴 [hallmark](https://github.com/Nutlope/hallmark)（MIT）；表面模式（Persuade/Operate/Read/Experience）、「brief 优先与权威序」「精修保身份/重设计换世界」与改进动词借鉴 [impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0）；「同项目后续轮次不重复提问」的项目绑定行为参考了 [open-design-skill](https://github.com/sugarforever/open-design-skill)；风格刻度（五个拨盘）与模糊词防火墙借鉴 [OJO Design Skills](https://github.com/touchine-ojo/OJO-Design-Skills)（MIT）的理念。机制均在本项目的工程实战中按自身范围独立重写与验证。huashu-design 管怎么造（样张库、导出链），hallmark 管怎么查（渲染门禁），impeccable 管评审词汇，这个 skill 管怎么想，四者可以同时装。
 
 ## 适合 / 不适合
 

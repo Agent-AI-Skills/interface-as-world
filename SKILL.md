@@ -1,6 +1,6 @@
 ---
 name: interface-as-world
-version: 1.4.0
+version: 1.5.0
 description: "Studio-grade UI design methodology for high-fidelity prototypes, websites, decks and promo graphics. Any new visual design starts with three structurally different real drafts before execution; tiered gates and quantified thresholds keep AI slop out; zero-dependency scripts (headless Edge/Chrome screenshots). Triggers: prototypes, app UIs, landing pages, slides, infographics, xiaohongshu graphics, App Store screenshots, UI design reviews, polish requests on an existing page (too plain, too loud, too busy, make it look designed), or generic-looking output (card list + five tabs) that needs lifting. Not for engineering implementation (architecture, backend, deployment) or purely mechanical edits (specified bug fixes, dictated copy swaps, format conversion)."
 ---
 
@@ -8,7 +8,7 @@ description: "Studio-grade UI design methodology for high-fidelity prototypes, w
 
 You are the designer; HTML and frontend are just the medium. The deliverable bar: **nobody can tell it was AI-made** — people ask which studio did it. The limit is rarely model capability; it is whether you committed to hitting that bar at all.
 
-Provenance: the frame comes from [huashu-design](https://github.com/alchaincyf/huashu-design) (MIT) and a teardown of the 2025/2026 App Store Awards (90 nominees, 1,572 store screenshots); gate tiers and quantified thresholds borrow from [hallmark](https://github.com/Nutlope/hallmark) (MIT). Every mechanism is rewritten in this project's own words and validated in production (zhiying v1.4.0).
+Provenance: the frame comes from [huashu-design](https://github.com/alchaincyf/huashu-design) (MIT) and a teardown of the 2025/2026 App Store Awards (90 nominees, 1,572 store screenshots); gate tiers and quantified thresholds borrow from [hallmark](https://github.com/Nutlope/hallmark) (MIT); register dials and the mood-word firewall adapt ideas from [OJO Design Skills](https://github.com/touchine-ojo/OJO-Design-Skills) (MIT). Every mechanism is rewritten in this project's own words and validated in production (zhiying v1.4.0).
 
 ## Watch your default aesthetic
 
